@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1E1B4B">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ShabdKosh">
+  <meta name="application-name" content="ShabdKosh">
+  <meta name="description" content="ShabdKosh (शब्दकोश) — 1,020+ Essential English to Hindi Dictionary, Translator &amp; Flashcard App with 3,000+ Bilingual Examples.">
+  <link id="pwa-manifest-link" rel="manifest" href="blob:null/b89d89a6-e890-4bde-9e80-c94ecd4ecf14">
+  <link id="pwa-icon-link" rel="icon" type="image/svg+xml" href="blob:null/7025716e-e34a-41ea-8a35-e7717565bf3e">
+  <link id="pwa-apple-icon" rel="apple-touch-icon" href="blob:null/7025716e-e34a-41ea-8a35-e7717565bf3e">
+  <title>ShabdKosh (शब्दकोश) — Android Mobile App &amp; English-Hindi Dictionary</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Fraunces, Inter & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            hindi: ['"Noto Sans Devanagari"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              indigo: '#1E1B4B',
+              royal: '#312E81',
+              saffron: '#D97706',
+              terracotta: '#C2410C',
+              parchment: '#FAF7F2',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .hindi-text {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      line-height: 1.7;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Native Android Mobile Safe-Area & Tap Feel */
+    body {
+      -webkit-tap-highlight-color: transparent;
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .pb-safe-bottom {
+      padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+    }
+    .mobile-nav-safe {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .touch-pan-y {
+      touch-action: pan-y;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f3efe8; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.-right-1{right:-0.25rem}.-right-10{right:-2.5rem}.-top-1{top:-0.25rem}.-top-10{top:-2.5rem}.bottom-0{bottom:0px}.bottom-20{bottom:5rem}.left-0{left:0px}.left-4{left:1rem}.right-0{right:0px}.right-3{right:0.75rem}.right-3\.5{right:0.875rem}.right-4{right:1rem}.top-0{top:0px}.top-1\/2{top:50%}.top-full{top:100%}.z-10{z-index:10}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-1{margin-top:0.25rem;margin-bottom:0.25rem}.my-2{margin-top:0.5rem;margin-bottom:0.5rem}.my-auto{margin-top:auto;margin-bottom:auto}.-mb-px{margin-bottom:-1px}.mb-1{margin-bottom:0.25rem}.mb-16{margin-bottom:4rem}.mb-2{margin-bottom:0.5rem}.ml-1{margin-left:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-12{margin-top:3rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-44{height:11rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-\[26rem\]{height:26rem}.h-full{height:100%}.max-h-72{max-height:18rem}.max-h-\[90vh\]{max-height:90vh}.max-h-\[92vh\]{max-height:92vh}.min-h-screen{min-height:100vh}.min-h-\[40px\]{min-height:40px}.min-h-\[44px\]{min-height:44px}.w-1\.5{width:0.375rem}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-44{width:11rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.min-w-\[44px\]{min-width:44px}.max-w-2xl{max-width:42rem}.max-w-6xl{max-width:72rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.touch-pan-y{--tw-pan-y:pan-y;touch-action:var(--tw-pan-x) var(--tw-pan-y) var(--tw-pinch-zoom)}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199 / var(--tw-border-opacity, 1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-200\/60{border-color:rgb(253 230 138 / 0.6)}.border-amber-200\/70{border-color:rgb(253 230 138 / 0.7)}.border-amber-200\/80{border-color:rgb(253 230 138 / 0.8)}.border-amber-600{--tw-border-opacity:1;border-color:rgb(217 119 6 / var(--tw-border-opacity, 1))}.border-emerald-200\/70{border-color:rgb(167 243 208 / 0.7)}.border-indigo-200\/80{border-color:rgb(199 210 254 / 0.8)}.border-indigo-950\/10{border-color:rgb(30 27 75 / 0.1)}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-transparent{border-color:transparent}.bg-\[\#FAF7F2\]{--tw-bg-opacity:1;background-color:rgb(250 247 242 / var(--tw-bg-opacity, 1))}.bg-\[\#FFFDF9\]{--tw-bg-opacity:1;background-color:rgb(255 253 249 / var(--tw-bg-opacity, 1))}.bg-\[\#FFFDF9\]\/95{background-color:rgb(255 253 249 / 0.95)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-100\/60{background-color:rgb(254 243 199 / 0.6)}.bg-amber-100\/70{background-color:rgb(254 243 199 / 0.7)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-50\/60{background-color:rgb(255 251 235 / 0.6)}.bg-amber-50\/70{background-color:rgb(255 251 235 / 0.7)}.bg-amber-500\/20{background-color:rgb(245 158 11 / 0.2)}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-950{--tw-bg-opacity:1;background-color:rgb(30 27 75 / var(--tw-bg-opacity, 1))}.bg-indigo-950\/\[0\.04\]{background-color:rgb(30 27 75 / 0.04)}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-950\/60{background-color:rgb(2 6 23 / 0.6)}.bg-slate-950\/65{background-color:rgb(2 6 23 / 0.65)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-amber-600{--tw-gradient-from:#d97706 var(--tw-gradient-from-position);--tw-gradient-to:rgb(217 119 6 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-600{--tw-gradient-from:#059669 var(--tw-gradient-from-position);--tw-gradient-to:rgb(5 150 105 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-950{--tw-gradient-from:#1e1b4b var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 27 75 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-indigo-900{--tw-gradient-to:rgb(49 46 129 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #312e81 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-amber-600{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.to-orange-600{--tw-gradient-to:#ea580c var(--tw-gradient-to-position)}.to-slate-900{--tw-gradient-to:#0f172a var(--tw-gradient-to-position)}.to-teal-700{--tw-gradient-to:#0f766e var(--tw-gradient-to-position)}.fill-orange-500{fill:#f97316}.p-0{padding:0px}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-10{padding:2.5rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-0{padding-bottom:0px}.pb-1{padding-bottom:0.25rem}.pb-4{padding-bottom:1rem}.pl-11{padding-left:2.75rem}.pl-12{padding-left:3rem}.pr-1{padding-right:0.25rem}.pr-10{padding-right:2.5rem}.pr-4{padding-right:1rem}.pr-9{padding-right:2.25rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.text-left{text-align:left}.text-center{text-align:center}.font-sans{font-family:Inter, sans-serif}.font-display{font-family:"Plus Jakarta Sans", Inter, sans-serif}.font-serif{font-family:"Fraunces", Georgia, serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229 / var(--tw-text-opacity, 1))}.text-emerald-50{--tw-text-opacity:1;color:rgb(236 253 245 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-indigo-950{--tw-text-opacity:1;color:rgb(30 27 75 / var(--tw-text-opacity, 1))}.text-orange-400{--tw-text-opacity:1;color:rgb(251 146 60 / var(--tw-text-opacity, 1))}.text-orange-600{--tw-text-opacity:1;color:rgb(234 88 12 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_-4px_20px_rgba\(30\2c 27\2c 75\2c 0\.08\)\]{--tw-shadow:0 -4px 20px rgba(30,27,75,0.08);--tw-shadow-colored:0 -4px 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-emerald-600\/20{--tw-shadow-color:rgb(5 150 105 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-indigo-950\/10{--tw-shadow-color:rgb(30 27 75 / 0.1);--tw-shadow:var(--tw-shadow-colored)}.shadow-indigo-950\/15{--tw-shadow-color:rgb(30 27 75 / 0.15);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.blur-2xl{--tw-blur:blur(40px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-500{transition-duration:500ms}.selection\:bg-amber-200 *::selection{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.selection\:text-indigo-950 *::selection{--tw-text-opacity:1;color:rgb(30 27 75 / var(--tw-text-opacity, 1))}.selection\:bg-amber-200::selection{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.selection\:text-indigo-950::selection{--tw-text-opacity:1;color:rgb(30 27 75 / var(--tw-text-opacity, 1))}.hover\:border-indigo-400:hover{--tw-border-opacity:1;border-color:rgb(129 140 248 / var(--tw-border-opacity, 1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-200\/80:hover{background-color:rgb(253 230 138 / 0.8)}.hover\:bg-amber-500:hover{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-50:hover{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-900:hover{--tw-bg-opacity:1;background-color:rgb(49 46 129 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:from-amber-500:hover{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-orange-500:hover{--tw-gradient-to:#f97316 var(--tw-gradient-to-position)}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.focus\:border-indigo-600:focus{--tw-border-opacity:1;border-color:rgb(79 70 229 / var(--tw-border-opacity, 1))}.focus\:border-indigo-700:focus{--tw-border-opacity:1;border-color:rgb(67 56 202 / var(--tw-border-opacity, 1))}.focus\:ring-4:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-indigo-600\/10:focus{--tw-ring-color:rgb(79 70 229 / 0.1)}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:flex{display:flex}.sm\:hidden{display:none}.sm\:h-11{height:2.75rem}.sm\:h-20{height:5rem}.sm\:h-\[28rem\]{height:28rem}.sm\:w-11{width:2.75rem}.sm\:w-auto{width:auto}.sm\:flex-initial{flex:0 1 auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-2{gap:0.5rem}.sm\:gap-2\.5{gap:0.625rem}.sm\:gap-3{gap:0.75rem}.sm\:rounded-3xl{border-radius:1.5rem}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:p-9{padding:2.25rem}.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}.sm\:px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:bottom-5{bottom:1.25rem}.md\:left-auto{left:auto}.md\:col-span-5{grid-column:span 5 / span 5}.md\:col-span-7{grid-column:span 7 / span 7}.md\:mb-0{margin-bottom:0px}.md\:flex{display:flex}.md\:hidden{display:none}.md\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:pb-0{padding-bottom:0px}}@media (min-width: 1024px){.lg\:inline-flex{display:inline-flex}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style></head>
+<body class="bg-[#FAF7F2] text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-200 selection:text-indigo-950 pb-safe-bottom md:pb-0">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-20 md:bottom-5 right-4 left-4 md:left-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Install on Android Mobile App Modal -->
+  <div id="install-android-modal" class="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#FFFDF9] rounded-t-3xl sm:rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-amber-200/80 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-amber-100 pb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-950 via-indigo-900 to-amber-600 flex items-center justify-center text-white shadow-md shrink-0">
+            <span class="hindi-text text-2xl font-bold">अ</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="font-display text-lg font-extrabold text-indigo-950">Install ShabdKosh App</h3>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase">Android Ready</span>
+            </div>
+            <p class="text-xs text-slate-500">Works 100% offline • Full-screen Android app experience</p>
+          </div>
+        </div>
+        <button onclick="closeInstallModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition min-w-[44px] min-h-[44px] flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+
+      <!-- Direct One-Tap Native Android Prompt Button (shown when Chrome fires beforeinstallprompt) -->
+      <div id="native-install-banner" class="hidden p-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white space-y-3 shadow-md">
+        <div class="flex items-start gap-3">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="smartphone" aria-hidden="true" class="lucide lucide-smartphone w-6 h-6 shrink-0 mt-0.5 text-emerald-100"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg>
+          <div>
+            <h4 class="font-bold text-sm">Instant One-Tap Android Install Available!</h4>
+            <p class="text-xs text-emerald-50 mt-0.5">Install ShabdKosh directly onto your Android home screen &amp; app drawer with full offline support.</p>
+          </div>
+        </div>
+        <button onclick="triggerNativeInstall()" class="w-full py-3 rounded-xl bg-white text-emerald-900 font-extrabold text-sm hover:bg-emerald-50 transition shadow-sm flex items-center justify-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" aria-hidden="true" class="lucide lucide-download w-4 h-4"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>
+          <span>Install App on Android Now</span>
+        </button>
+      </div>
+
+      <!-- Step-by-Step Android Chrome Installation Guide -->
+      <div class="space-y-3">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-950">How to Install on Your Android Phone (30 Seconds)</h4>
+        <div class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+          <div class="flex items-start gap-3 p-3 rounded-2xl bg-amber-50/70 border border-amber-200/70">
+            <span class="w-6 h-6 rounded-full bg-indigo-950 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <p>Open this page in <strong>Google Chrome</strong> on your Android phone (or download the single HTML file via the button below and open it in Chrome).</p>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-2xl bg-amber-50/70 border border-amber-200/70">
+            <span class="w-6 h-6 rounded-full bg-indigo-950 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <p>Tap the <strong>⋮ (Three Dots Menu)</strong> in the top-right corner of Chrome.</p>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-2xl bg-amber-50/70 border border-amber-200/70">
+            <span class="w-6 h-6 rounded-full bg-indigo-950 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <p>Tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>. ShabdKosh will appear in your Android App Drawer with its own icon and run full-screen offline!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional APK & Offline File Export -->
+      <div class="p-4 rounded-2xl bg-indigo-950/[0.04] border border-indigo-950/10 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-indigo-950">Want a Standalone Android APK or Offline File?</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-900">APK / Offline</span>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          You can download this complete app as a standalone offline file for your phone, or host it on GitHub Pages / Netlify and convert it to a signed <strong>.APK</strong> in 1 click using <strong>PWABuilder.com</strong>.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-2 pt-1">
+          <button onclick="downloadStandaloneOfflineApp()" class="flex-1 py-2.5 px-3.5 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-down" aria-hidden="true" class="lucide lucide-file-down w-4 h-4 text-amber-300"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M12 18v-6"></path><path d="m9 15 3 3 3-3"></path></svg>
+            <span>Download Offline App (.html)</span>
+          </button>
+          <a href="https://www.pwabuilder.com/" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-400 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+            <span>PWABuilder APK Tool</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="external-link" aria-hidden="true" class="lucide lucide-external-link w-3.5 h-3.5"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Custom Word Modal (Supports up to 3 Bilingual Example Pairs) -->
+  <div id="custom-word-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF9] rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-amber-200/70 space-y-5 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-amber-100 pb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus-circle" aria-hidden="true" class="lucide lucide-plus-circle w-5 h-5"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>
+          </div>
+          <div>
+            <h3 class="font-display text-lg font-extrabold text-indigo-950">Add Custom Vocabulary &amp; Examples</h3>
+            <p class="text-xs text-slate-500">Save your own English ↔ Hindi word with up to 3 usage examples</p>
+          </div>
+        </div>
+        <button onclick="closeCustomWordModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+
+      <form id="custom-word-form" onsubmit="handleCustomWordSubmit(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">English Word / Phrase *</label>
+            <input type="text" id="cw-word" required="" placeholder="e.g., Perseverance" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-indigo-600 outline-none text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Part of Speech *</label>
+            <select id="cw-pos" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-indigo-600 outline-none text-sm">
+              <option value="noun">Noun</option>
+              <option value="verb">Verb</option>
+              <option value="adjective">Adjective</option>
+              <option value="adverb">Adverb</option>
+              <option value="idiom">Idiom / Phrase</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Hindi Meaning (Devanagari) *</label>
+            <input type="text" id="cw-hindi" required="" placeholder="e.g., दृढ़ता / लगन" class="hindi-text w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-indigo-600 outline-none text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Transliteration (Pronunciation) *</label>
+            <input type="text" id="cw-translit" required="" placeholder="e.g., Dridhata / Lagan" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-indigo-600 outline-none text-sm">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">English Definition *</label>
+            <input type="text" id="cw-def-en" required="" placeholder="Persistence in doing something despite difficulty." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-indigo-600 outline-none text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Hindi Meaning / Explanation</label>
+            <input type="text" id="cw-def-hi" placeholder="कठिनाइयों के बावजूद निरंतर लगे रहना।" class="hindi-text w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-indigo-600 outline-none text-sm">
+          </div>
+        </div>
+
+        <!-- Example 1 -->
+        <div class="p-3.5 rounded-2xl bg-amber-50/60 border border-amber-200/70 space-y-2.5">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">Example Sentence 1 (Primary) *</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input type="text" id="cw-ex1-en" required="" placeholder="English example 1..." class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 focus:border-indigo-600 outline-none text-xs sm:text-sm">
+            <input type="text" id="cw-ex1-hi" required="" placeholder="हिंदी उदाहरण १..." class="hindi-text w-full px-3 py-2 rounded-xl bg-white border border-slate-200 focus:border-indigo-600 outline-none text-xs sm:text-sm">
+          </div>
+        </div>
+
+        <!-- Example 2 -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Example Sentence 2 (Optional)</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input type="text" id="cw-ex2-en" placeholder="English example 2..." class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 focus:border-indigo-600 outline-none text-xs sm:text-sm">
+            <input type="text" id="cw-ex2-hi" placeholder="हिंदी उदाहरण २..." class="hindi-text w-full px-3 py-2 rounded-xl bg-white border border-slate-200 focus:border-indigo-600 outline-none text-xs sm:text-sm">
+          </div>
+        </div>
+
+        <!-- Example 3 -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Example Sentence 3 (Optional)</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input type="text" id="cw-ex3-en" placeholder="English example 3..." class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 focus:border-indigo-600 outline-none text-xs sm:text-sm">
+            <input type="text" id="cw-ex3-hi" placeholder="हिंदी उदाहरण ३..." class="hindi-text w-full px-3 py-2 rounded-xl bg-white border border-slate-200 focus:border-indigo-600 outline-none text-xs sm:text-sm">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeCustomWordModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white text-sm font-semibold shadow-md transition">Save to Word Bank</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="bg-[#FFFDF9]/95 backdrop-blur-md border-b border-amber-200/60 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-15 sm:h-20 py-2">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer" onclick="switchTab('dictionary')">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-indigo-950 via-indigo-900 to-amber-600 flex items-center justify-center text-white shadow-md shadow-indigo-950/15 shrink-0">
+            <span class="hindi-text text-xl sm:text-2xl font-bold">अ</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <h1 class="font-serif text-lg sm:text-xl font-bold tracking-tight text-indigo-950">ShabdKosh</h1>
+              <span class="hindi-text text-xs sm:text-sm font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">शब्दकोश</span>
+              <span id="header-total-vocab-pill" class="hidden lg:inline-flex items-center px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-900 text-xs font-bold">1,020+ Words • 3,000+ Examples</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <p class="text-[11px] sm:text-xs text-slate-500 hidden sm:block">1,020+ Essential English ↔ Hindi Words</p>
+              <span id="network-status-badge" class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Offline Ready</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats & Install Android App Button -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <button id="header-install-btn" onclick="handleInstallButtonClick()" class="flex items-center gap-1.5 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 active:scale-95 text-white px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold shadow-sm transition min-h-[40px]" title="Install ShabdKosh as an Android Mobile App">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="smartphone" aria-hidden="true" class="lucide lucide-smartphone w-4 h-4"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg>
+            <span>Install App</span>
+          </button>
+          <div class="hidden sm:flex items-center gap-1.5 bg-amber-50 border border-amber-200/80 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-amber-900" title="Current Practice Streak">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="flame" aria-hidden="true" class="lucide lucide-flame w-4 h-4 text-orange-600 fill-orange-500"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"></path></svg>
+            <span id="header-streak">1</span>
+          </div>
+          <button onclick="switchTab('wordbank')" class="flex items-center gap-1.5 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 px-2.5 sm:px-3 py-2 rounded-full text-xs sm:text-sm font-semibold text-indigo-950 transition min-h-[40px]">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bookmark" aria-hidden="true" class="lucide lucide-bookmark w-4 h-4 text-indigo-700"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"></path></svg>
+            <span id="header-saved-count">0</span>
+            <span class="hidden sm:inline">Saved</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop / Tablet Navigation Tabs (Hidden on small mobile where fixed bottom app bar is active) -->
+      <nav class="hidden md:flex overflow-x-auto no-scrollbar gap-2 pb-0 -mb-px" aria-label="Tabs">
+        <button data-tab="dictionary" onclick="switchTab('dictionary')" class="tab-btn group flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-amber-600 text-indigo-950 whitespace-nowrap transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" aria-hidden="true" class="lucide lucide-search w-4 h-4 text-amber-600"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          <span>Dictionary &amp; Translate</span>
+        </button>
+        <button data-tab="explore" onclick="switchTab('explore')" class="tab-btn group flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="library" aria-hidden="true" class="lucide lucide-library w-4 h-4"><path d="m16 6 4 14"></path><path d="M12 6v14"></path><path d="M8 8v12"></path><path d="M4 4v16"></path></svg>
+          <span>Explore <span id="nav-total-words">1,020+</span> Words</span>
+        </button>
+        <button data-tab="wordbank" onclick="switchTab('wordbank')" class="tab-btn group flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="book-marked" aria-hidden="true" class="lucide lucide-book-marked w-4 h-4"><path d="M10 2v7.751a.25.25 0 00.407.195l2.28-1.834a.5.5 0 01.627 0l2.28 1.834A.25.25 0 0016 9.751V2"></path><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H19a1 1 0 011 1v18a1 1 0 01-1 1H6.5a1 1 0 010-5H20"></path></svg>
+          <span>My Word Bank</span>
+          <span id="tab-badge-saved" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-amber-100/70 text-amber-900 font-semibold">0</span>
+        </button>
+        <button data-tab="practice" onclick="switchTab('practice')" class="tab-btn group flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="brain-circuit" aria-hidden="true" class="lucide lucide-brain-circuit w-4 h-4"><path d="M12 13h4"></path><path d="M12 18h6a2 2 0 012 2v1"></path><path d="M12 8h8"></path><path d="M12 9a4.17 4.17 0 01-3 4"></path><path d="M16 8V5a2 2 0 012-2"></path><path d="M6 18a4 4 0 01-2-7.465"></path><path d="M6.004 5.125a4 4 0 00-2.526 5.77"></path><path d="M6.294 6.294A3 3 0 1112 5v13a4 4 0 11-7.967-.518"></path><circle cx="16" cy="13" r="0.5" fill="currentColor"></circle><circle cx="18" cy="3" r="0.5" fill="currentColor"></circle><circle cx="20" cy="21" r="0.5" fill="currentColor"></circle><circle cx="20" cy="8" r="0.5" fill="currentColor"></circle></svg>
+          <span>Practice &amp; Context Quiz</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Fixed Native Android Bottom Navigation Bar (Mobile Screens) -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FFFDF9]/95 backdrop-blur-md border-t border-amber-200/80 shadow-[0_-4px_20px_rgba(30,27,75,0.08)] mobile-nav-safe" aria-label="Mobile App Navigation">
+    <div class="grid grid-cols-4 h-16">
+      <button data-mobile-tab="dictionary" onclick="switchTab('dictionary')" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 min-h-[44px] text-indigo-950 font-bold transition active:scale-95">
+        <div class="mobile-tab-pill px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" aria-hidden="true" class="lucide lucide-search w-4 h-4"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+        </div>
+        <span class="text-[10px] tracking-tight">Dictionary</span>
+      </button>
+
+      <button data-mobile-tab="explore" onclick="switchTab('explore')" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 min-h-[44px] text-slate-500 font-medium transition active:scale-95">
+        <div class="mobile-tab-pill px-3.5 py-1 rounded-full transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="library" aria-hidden="true" class="lucide lucide-library w-4 h-4"><path d="m16 6 4 14"></path><path d="M12 6v14"></path><path d="M8 8v12"></path><path d="M4 4v16"></path></svg>
+        </div>
+        <span class="text-[10px] tracking-tight">1,000+ Words</span>
+      </button>
+
+      <button data-mobile-tab="wordbank" onclick="switchTab('wordbank')" class="mobile-tab-btn relative flex flex-col items-center justify-center gap-1 min-h-[44px] text-slate-500 font-medium transition active:scale-95">
+        <div class="mobile-tab-pill px-3.5 py-1 rounded-full transition relative">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="book-marked" aria-hidden="true" class="lucide lucide-book-marked w-4 h-4"><path d="M10 2v7.751a.25.25 0 00.407.195l2.28-1.834a.5.5 0 01.627 0l2.28 1.834A.25.25 0 0016 9.751V2"></path><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H19a1 1 0 011 1v18a1 1 0 01-1 1H6.5a1 1 0 010-5H20"></path></svg>
+          <span id="mobile-badge-saved" class="absolute -top-1 -right-1 px-1.5 py-0.2 text-[9px] rounded-full bg-indigo-950 text-white font-bold">0</span>
+        </div>
+        <span class="text-[10px] tracking-tight">Word Bank</span>
+      </button>
+
+      <button data-mobile-tab="practice" onclick="switchTab('practice')" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 min-h-[44px] text-slate-500 font-medium transition active:scale-95">
+        <div class="mobile-tab-pill px-3.5 py-1 rounded-full transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="brain-circuit" aria-hidden="true" class="lucide lucide-brain-circuit w-4 h-4"><path d="M12 13h4"></path><path d="M12 18h6a2 2 0 012 2v1"></path><path d="M12 8h8"></path><path d="M12 9a4.17 4.17 0 01-3 4"></path><path d="M16 8V5a2 2 0 012-2"></path><path d="M6 18a4 4 0 01-2-7.465"></path><path d="M6.004 5.125a4 4 0 00-2.526 5.77"></path><path d="M6.294 6.294A3 3 0 1112 5v13a4 4 0 11-7.967-.518"></path><circle cx="16" cy="13" r="0.5" fill="currentColor"></circle><circle cx="18" cy="3" r="0.5" fill="currentColor"></circle><circle cx="20" cy="21" r="0.5" fill="currentColor"></circle><circle cx="20" cy="8" r="0.5" fill="currentColor"></circle></svg>
+        </div>
+        <span class="text-[10px] tracking-tight">Practice</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: DICTIONARY & TRANSLATE                                         -->
+    <!-- ===================================================================== -->
+    <section id="view-dictionary" class="tab-view space-y-6">
+      
+      <!-- Word of the Day Banner -->
+      <div id="wotd-card" class="bg-gradient-to-r from-indigo-950 via-indigo-900 to-slate-900 rounded-3xl p-5 sm:p-7 text-white shadow-xl shadow-indigo-950/10 relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-amber-500/20 blur-2xl pointer-events-none"></div>
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-semibold tracking-wide uppercase">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" aria-hidden="true" class="lucide lucide-sparkles w-3.5 h-3.5"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+                <span>Word Spotlight • आज का शब्द</span>
+              </span>
+              <button onclick="rotateWotd()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs text-indigo-200 transition" title="Show another random word from 1,020+ database">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shuffle" aria-hidden="true" class="lucide lucide-shuffle w-3 h-3"><path d="m18 14 4 4-4 4"></path><path d="m18 2 4 4-4 4"></path><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"></path><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"></path><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"></path></svg>
+                <span>New Word</span>
+              </button>
+            </div>
+            <div class="flex flex-wrap items-baseline gap-3 pt-1">
+              <h2 id="wotd-en" class="font-serif text-2xl sm:text-3xl font-bold tracking-tight">Serendipity</h2>
+              <span class="text-slate-400">•</span>
+              <span id="wotd-hi" class="hindi-text text-2xl sm:text-3xl font-bold text-amber-300">सौभाग्यवश प्राप्ति</span>
+              <span id="wotd-translit" class="text-sm sm:text-base text-indigo-200 italic">(Saubhagyavash Prapti)</span>
+            </div>
+            <p id="wotd-def" class="text-sm sm:text-base text-slate-200 max-w-2xl">The occurrence of finding valuable or agreeable things not sought for; fortunate happenstance.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button onclick="speakWord(currentWotd.word, 'en-US')" class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium transition" title="Listen in English">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="volume-2" aria-hidden="true" class="lucide lucide-volume-2 w-4 h-4 text-amber-300"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><path d="M16 9a5 5 0 0 1 0 6"></path><path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path></svg>
+              <span>EN</span>
+            </button>
+            <button onclick="speakWord(currentWotd.hindi_word, 'hi-IN')" class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium transition" title="Listen in Hindi">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="volume-2" aria-hidden="true" class="lucide lucide-volume-2 w-4 h-4 text-orange-400"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><path d="M16 9a5 5 0 0 1 0 6"></path><path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path></svg>
+              <span class="hindi-text">हिंदी</span>
+            </button>
+            <button id="wotd-save-btn" onclick="toggleSaveWord(currentWotd)" class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-semibold shadow-md transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bookmark-plus" aria-hidden="true" class="lucide lucide-bookmark-plus w-4 h-4"><path d="M12 7v6"></path><path d="M15 10H9"></path><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"></path></svg>
+              <span>Save Word</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Smart Search & Translation Box -->
+      <div class="bg-[#FFFDF9] rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/70 relative">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <label for="dict-search-input" class="block text-sm font-semibold text-slate-800">
+            Instant Search (<span id="search-db-count">1,020+</span> Words &amp; 3,000+ Bilingual Examples) or Live Translator
+          </label>
+          <span class="text-xs text-slate-500">Offline + Live Dictionary &amp; Translation API</span>
+        </div>
+        <form id="dict-search-form" onsubmit="handleSearchSubmit(event)" class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" aria-hidden="true" class="lucide lucide-search w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            <input type="text" id="dict-search-input" placeholder="Type any English word or full sentence (e.g., Resilience, Accomplish, Break the ice)..." class="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-white border border-slate-200 focus:border-indigo-700 focus:ring-4 focus:ring-indigo-600/10 outline-none text-base transition" autocomplete="off" required="">
+            <button type="button" id="clear-search-btn" onclick="clearSearchInput()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-4 h-4"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+
+            <!-- Live Autocomplete Dropdown -->
+            <div id="autocomplete-dropdown" class="hidden absolute left-0 right-0 top-full mt-2 bg-white rounded-2xl shadow-xl border border-amber-200/80 overflow-hidden z-30 max-h-72 overflow-y-auto"></div>
+          </div>
+          <button type="submit" id="search-submit-btn" class="px-6 py-3.5 rounded-2xl bg-indigo-950 hover:bg-indigo-900 active:scale-[0.99] text-white font-semibold text-base shadow-md shadow-indigo-950/15 flex items-center justify-center gap-2 transition shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="languages" aria-hidden="true" class="lucide lucide-languages w-5 h-5 text-amber-400"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg>
+            <span>Lookup &amp; Translate</span>
+          </button>
+        </form>
+
+        <!-- Quick Suggestion Chips -->
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-medium text-slate-500">Popular lookups:</span>
+          <button type="button" onclick="quickLookup('Resilience')" class="text-xs px-3 py-1.5 rounded-full bg-amber-100/70 hover:bg-amber-200/80 text-amber-950 font-medium transition">Resilience</button>
+          <button type="button" onclick="quickLookup('Perseverance')" class="text-xs px-3 py-1.5 rounded-full bg-amber-100/70 hover:bg-amber-200/80 text-amber-950 font-medium transition">Perseverance</button>
+          <button type="button" onclick="quickLookup('Eloquent')" class="text-xs px-3 py-1.5 rounded-full bg-amber-100/70 hover:bg-amber-200/80 text-amber-950 font-medium transition">Eloquent</button>
+          <button type="button" onclick="quickLookup('Break the ice')" class="text-xs px-3 py-1.5 rounded-full bg-amber-100/70 hover:bg-amber-200/80 text-amber-950 font-medium transition">Break the ice</button>
+          <button type="button" onclick="quickLookup('Pragmatic')" class="text-xs px-3 py-1.5 rounded-full bg-amber-100/70 hover:bg-amber-200/80 text-amber-950 font-medium transition">Pragmatic</button>
+          <button type="button" onclick="quickLookup('Accomplish')" class="text-xs px-3 py-1.5 rounded-full bg-amber-100/70 hover:bg-amber-200/80 text-amber-950 font-medium transition">Accomplish</button>
+        </div>
+      </div>
+
+      <!-- Loading Skeleton State -->
+      <div id="dict-loading" class="hidden bg-[#FFFDF9] rounded-3xl p-8 border border-amber-200/70 shadow-sm text-center space-y-4">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-700 animate-pulse">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" aria-hidden="true" class="lucide lucide-sparkles w-7 h-7"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+        </div>
+        <div class="space-y-1">
+          <h3 class="text-lg font-bold text-slate-800">Translating &amp; Fetching Multiple Context Examples...</h3>
+          <p class="text-sm text-slate-500">Querying live English dictionary &amp; Hindi translation engine</p>
+        </div>
+      </div>
+
+      <!-- Error State -->
+      <div id="dict-error" class="hidden bg-red-50 rounded-3xl p-6 border border-red-200 text-red-800 flex items-start gap-3">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="alert-circle" aria-hidden="true" class="lucide lucide-alert-circle w-6 h-6 text-red-600 shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+        <div>
+          <h4 class="font-bold">Lookup Interrupted</h4>
+          <p id="dict-error-msg" class="text-sm mt-1">Could not retrieve translation right now. Please try again in a moment.</p>
+        </div>
+      </div>
+
+      <!-- Dictionary Result Card -->
+      <div id="dict-result-container" class="bg-[#FFFDF9] rounded-3xl p-6 sm:p-8 shadow-sm border border-amber-200/70 transition-all">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Recent Searches History -->
+      <div id="recent-searches-section" class="hidden space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-600 uppercase tracking-wider">Recent Lookups</h3>
+          <button onclick="clearRecentSearches()" class="text-xs text-slate-400 hover:text-slate-600">Clear history</button>
+        </div>
+        <div id="recent-searches-list" class="flex flex-wrap gap-2"></div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: EXPLORE 1,020+ ESSENTIAL WORDS                                 -->
+    <!-- ===================================================================== -->
+    <section id="view-explore" class="tab-view hidden space-y-6">
+      <div class="bg-[#FFFDF9] rounded-3xl p-5 sm:p-6 border border-amber-200/70 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h2 class="font-serif text-2xl font-bold text-indigo-950">Essential Vocabulary Library</h2>
+              <span id="explore-total-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">1,020+ Words • 3 Examples Each</span>
+            </div>
+            <p class="text-sm text-slate-500 mt-1">Every word includes 3 real-life English &amp; Hindi example sentences with audio playback.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openCustomWordModal()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-400 text-slate-800 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" aria-hidden="true" class="lucide lucide-plus w-4 h-4 text-amber-600"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+              <span>Add Custom</span>
+            </button>
+            <button onclick="saveEntireDeck()" class="px-4 py-2.5 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="folder-plus" aria-hidden="true" class="lucide lucide-folder-plus w-4 h-4 text-amber-300"><path d="M12 10v6"></path><path d="M9 13h6"></path><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg>
+              <span>Save Filtered (<span id="save-filtered-count">0</span>)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-7 relative">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" aria-hidden="true" class="lucide lucide-search w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            <input type="text" id="explore-search-input" oninput="handleExploreFilterChange()" placeholder="Search in English, Hindi (हिंदी), transliteration, or example sentences..." class="w-full pl-11 pr-9 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-indigo-600 outline-none text-sm">
+            <button id="explore-clear-btn" onclick="clearExploreFilters()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-700 font-semibold">
+              Reset
+            </button>
+          </div>
+          <div class="md:col-span-5">
+            <select id="explore-category-select" onchange="selectCategory(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-indigo-600 outline-none text-sm font-semibold text-slate-700">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="category-pills" class="flex overflow-x-auto no-scrollbar gap-2 pb-1">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- A-Z Alphabet Filter Bar -->
+        <div class="pt-2 border-t border-amber-100">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Filter by Starting Letter (A–Z)</span>
+            <span id="explore-showing-summary" class="text-xs font-semibold text-indigo-950">Showing 1–24 of 1,020+</span>
+          </div>
+          <div id="alphabet-bar" class="flex flex-wrap gap-1">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Vocabulary Cards Grid -->
+      <div id="explore-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
+        <!-- Injected by JS -->
+      </div>
+
+      <!-- Pagination Controls -->
+      <div id="explore-pagination" class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#FFFDF9] p-4 rounded-2xl border border-amber-200/70 shadow-2xs">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: MY WORD BANK                                                   -->
+    <!-- ===================================================================== -->
+    <section id="view-wordbank" class="tab-view hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#FFFDF9] p-5 sm:p-6 rounded-3xl border border-amber-200/70 shadow-sm">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-indigo-950">My Personal Word Bank</h2>
+          <p class="text-sm text-slate-500 mt-0.5">Review saved words, expand all bilingual usage sentences, and mark mastered vocabulary.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="openCustomWordModal()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-2xs transition">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" aria-hidden="true" class="lucide lucide-plus w-4 h-4"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            <span>Add Custom Word</span>
+          </button>
+          <div class="bg-amber-100/60 p-1 rounded-xl flex text-xs sm:text-sm font-semibold">
+            <button onclick="setBankFilter('all')" id="filter-all" class="bank-filter-btn px-3 py-1.5 rounded-lg bg-white text-indigo-950 shadow-2xs transition">All (<span id="count-all">0</span>)</button>
+            <button onclick="setBankFilter('learning')" id="filter-learning" class="bank-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Learning (<span id="count-learning">0</span>)</button>
+            <button onclick="setBankFilter('mastered')" id="filter-mastered" class="bank-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Mastered (<span id="count-mastered">0</span>)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search within saved words -->
+      <div class="relative">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" aria-hidden="true" class="lucide lucide-search w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+        <input type="text" id="wordbank-search" oninput="renderWordBank()" placeholder="Filter your saved English words, Hindi meanings, or example sentences..." class="w-full pl-11 pr-4 py-3 rounded-2xl bg-[#FFFDF9] border border-amber-200/80 focus:border-indigo-600 outline-none text-sm">
+      </div>
+
+      <!-- Saved Words List -->
+      <div id="wordbank-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+        <!-- Injected by JS -->
+      </div>
+
+      <!-- Empty State for Word Bank -->
+      <div id="wordbank-empty" class="hidden bg-[#FFFDF9] rounded-3xl p-10 text-center border border-amber-200/70 space-y-4">
+        <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="book-open" aria-hidden="true" class="lucide lucide-book-open w-8 h-8"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg>
+        </div>
+        <div class="max-w-md mx-auto space-y-1">
+          <h3 class="text-lg font-bold text-slate-800">No words found here yet</h3>
+          <p class="text-sm text-slate-500">Explore our 1,020+ essential vocabulary library, translate any word in the Dictionary tab, or add your own custom entries with 3 examples.</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2.5">
+          <button onclick="switchTab('explore')" class="px-5 py-2.5 rounded-xl bg-indigo-950 text-white text-sm font-semibold hover:bg-indigo-900 transition">
+            Browse 1,020+ Words
+          </button>
+          <button onclick="openCustomWordModal()" class="px-5 py-2.5 rounded-xl bg-amber-100 text-amber-900 text-sm font-semibold hover:bg-amber-200 transition">
+            + Add Custom Word
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: PRACTICE & CONTEXT QUIZ MODE                                   -->
+    <!-- ===================================================================== -->
+    <section id="view-practice" class="tab-view hidden space-y-6">
+      
+      <!-- Mode Switcher & Deck Selector Header -->
+      <div class="bg-[#FFFDF9] rounded-3xl p-5 sm:p-6 border border-amber-200/70 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2 bg-amber-100/60 p-1.5 rounded-2xl self-start">
+          <button onclick="setPracticeMode('flashcards')" id="mode-btn-flashcards" class="px-4 py-2 rounded-xl text-sm font-bold bg-white text-indigo-950 shadow-2xs flex items-center gap-2 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layers" aria-hidden="true" class="lucide lucide-layers w-4 h-4 text-amber-600"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>
+            <span>3D Flashcards</span>
+          </button>
+          <button onclick="setPracticeMode('quiz')" id="mode-btn-quiz" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-900 flex items-center gap-2 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="help-circle" aria-hidden="true" class="lucide lucide-help-circle w-4 h-4 text-indigo-700"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5"></path><path d="M12 17h.01"></path></svg>
+            <span>Multiple Choice &amp; Context Quiz</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-2">
+            <label for="practice-source" class="text-xs font-semibold text-slate-500 uppercase">Deck:</label>
+            <select id="practice-source" onchange="initPracticeSession()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 outline-none focus:border-indigo-600">
+              <option value="all">All 1,020+ Essential Words</option>
+              <option value="saved">My Saved Word Bank</option>
+              <option value="learning">Still Learning Only</option>
+            </select>
+          </div>
+          <div id="quiz-direction-wrapper" class="hidden flex items-center gap-2">
+            <label for="quiz-direction" class="text-xs font-semibold text-slate-500 uppercase">Quiz Type:</label>
+            <select id="quiz-direction" onchange="generateQuizQuestion()" class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-sm font-semibold text-amber-950 outline-none">
+              <option value="en-to-hi">English → Hindi</option>
+              <option value="hi-to-en">Hindi → English</option>
+              <option value="context-blank">Fill-in-the-Blank Sentence</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLASHCARD ARENA -->
+      <div id="flashcard-arena" class="max-w-2xl mx-auto space-y-5">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-500 px-1">
+          <span>Card <span id="fc-current">1</span> of <span id="fc-total">1020</span></span>
+          <span class="hidden sm:inline">Shortcuts: <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[11px]">Space</kbd> Flip • <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[11px]">←</kbd> <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[11px]">→</kbd> Navigate</span>
+          <span class="sm:hidden">Tap to flip • Swipe left/right</span>
+        </div>
+
+        <!-- 3D Flip Card (Supports Mobile Touch Swipe Left/Right & Tap to Flip) -->
+        <div id="flashcard-touch-zone" class="perspective-1000 w-full h-[26rem] sm:h-[28rem] cursor-pointer touch-pan-y select-none" onclick="flipFlashcard()">
+          <div id="flashcard-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
+            
+            <!-- Front of Card (English) -->
+            <div class="absolute inset-0 backface-hidden bg-[#FFFDF9] rounded-3xl border-2 border-amber-200/80 shadow-lg p-6 sm:p-9 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span id="fc-pos" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold uppercase tracking-wider">noun</span>
+                  <span id="fc-cat" class="text-xs text-slate-400 font-medium hidden sm:inline">Category</span>
+                </div>
+                <button type="button" onclick="event.stopPropagation(); speakCurrentFlashcard('en')" class="p-2.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 transition" title="Listen English">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="volume-2" aria-hidden="true" class="lucide lucide-volume-2 w-5 h-5"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><path d="M16 9a5 5 0 0 1 0 6"></path><path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path></svg>
+                </button>
+              </div>
+
+              <div class="text-center my-auto space-y-3">
+                <h3 id="fc-word-en" class="font-serif text-3xl sm:text-5xl font-bold text-indigo-950 tracking-tight">Resilience</h3>
+                <p id="fc-def-en" class="text-sm sm:text-base text-slate-600 max-w-md mx-auto">The capacity to recover quickly from difficulties; toughness.</p>
+              </div>
+
+              <div class="text-center text-xs font-medium text-slate-400 flex items-center justify-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="rotate-cw" aria-hidden="true" class="lucide lucide-rotate-cw w-3.5 h-3.5"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>
+                <span>Tap anywhere or press Space to reveal Hindi &amp; 3 usage examples</span>
+              </div>
+            </div>
+
+            <!-- Back of Card (Hindi + All 3 Bilingual Examples) -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 text-white rounded-3xl shadow-xl p-5 sm:p-7 flex flex-col justify-between overflow-y-auto">
+              <div class="flex items-center justify-between shrink-0">
+                <span class="px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-semibold">Hindi &amp; Usage Examples • उदाहरण</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="event.stopPropagation(); cycleFlashcardExample()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-amber-200 transition" title="Cycle Example">
+                    Example <span id="fc-ex-badge">1/3</span> ↻
+                  </button>
+                  <button type="button" onclick="event.stopPropagation(); speakCurrentFlashcard('hi')" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-amber-300 transition" title="Listen Hindi">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="volume-2" aria-hidden="true" class="lucide lucide-volume-2 w-4 h-4"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><path d="M16 9a5 5 0 0 1 0 6"></path><path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="text-center my-2 space-y-1 shrink-0">
+                <h3 id="fc-word-hi" class="hindi-text text-2xl sm:text-4xl font-bold text-amber-300">लचीलापन</h3>
+                <p id="fc-translit" class="text-sm sm:text-base text-indigo-200 italic">(Lachilapan)</p>
+              </div>
+
+              <!-- All Examples List inside Flashcard Back -->
+              <div id="fc-examples-list" class="space-y-2 text-left overflow-y-auto pr-1 my-1">
+                <!-- Populated dynamically with all 3 examples -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Flashcard Controls -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <button onclick="prevFlashcard()" class="flex-1 sm:flex-initial px-4 py-3 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm flex items-center justify-center gap-1.5 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" aria-hidden="true" class="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+              <span>Prev</span>
+            </button>
+            <button onclick="nextFlashcard()" class="flex-1 sm:flex-initial px-4 py-3 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm flex items-center justify-center gap-1.5 transition">
+              <span>Skip</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right w-4 h-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3 w-full sm:w-auto">
+            <button onclick="rateFlashcard(false)" class="flex-1 sm:flex-initial px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm flex items-center justify-center gap-2 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="refresh-cw" aria-hidden="true" class="lucide lucide-refresh-cw w-4 h-4"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>
+              <span>Still Learning</span>
+            </button>
+            <button onclick="rateFlashcard(true)" class="flex-1 sm:flex-initial px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" aria-hidden="true" class="lucide lucide-check-circle-2 w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+              <span>Got It! (Mastered)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIZ ARENA -->
+      <div id="quiz-arena" class="hidden max-w-2xl mx-auto bg-[#FFFDF9] rounded-3xl p-6 sm:p-8 border border-amber-200/70 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-4">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">Quiz Challenge</span>
+            <span id="quiz-progress-text" class="text-xs font-semibold text-slate-500">Question 1</span>
+          </div>
+          <div class="flex items-center gap-4 text-sm font-bold">
+            <span class="text-emerald-700">Score: <span id="quiz-score">0</span></span>
+            <span class="text-indigo-800">Accuracy: <span id="quiz-accuracy">100%</span></span>
+            <span class="text-orange-600 flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="flame" aria-hidden="true" class="lucide lucide-flame w-4 h-4 fill-orange-500"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"></path></svg> <span id="quiz-streak">0</span></span>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 text-center py-2">
+          <p id="quiz-prompt-label" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Select the correct Hindi meaning for:</p>
+          <div class="flex items-center justify-center gap-3 px-2">
+            <h3 id="quiz-question-word" class="font-serif text-2xl sm:text-3xl font-bold text-indigo-950 leading-snug">Ephemeral</h3>
+            <button onclick="speakQuizWord()" class="p-2 rounded-full bg-amber-100/70 hover:bg-amber-200 text-amber-900 transition shrink-0" title="Listen">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="volume-2" aria-hidden="true" class="lucide lucide-volume-2 w-5 h-5"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><path d="M16 9a5 5 0 0 1 0 6"></path><path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path></svg>
+            </button>
+          </div>
+          <p id="quiz-question-hint" class="hindi-text text-xs sm:text-sm text-slate-600 max-w-lg mx-auto"></p>
+        </div>
+
+        <div id="quiz-options" class="grid grid-cols-1 gap-3">
+          <!-- Options injected by JS -->
+        </div>
+
+        <div id="quiz-feedback" class="hidden p-4 rounded-2xl text-sm font-medium flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span id="quiz-feedback-text"></span>
+          <button onclick="nextQuizQuestion()" class="px-4 py-2 rounded-xl bg-indigo-950 text-white font-semibold text-xs hover:bg-indigo-900 transition shrink-0">
+            Next Question →
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#FFFDF9] border-t border-amber-200/60 py-5 mt-12 mb-16 md:mb-0">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p><strong class="text-indigo-950">ShabdKosh (शब्दकोश)</strong> — <span id="footer-word-count">1,020+</span> Essential English ↔ Hindi Words &amp; <span id="footer-example-count">3,060+</span> Bilingual Example Sentences</p>
+      <p>Android PWA Installable • Offline Ready • Free Dictionary &amp; MyMemory API</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & 1,020+ ESSENTIAL VOCABULARY WITH 3 EXAMPLES EACH  -->
+  <!-- ===================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 4. TEXT-TO-SPEECH & HAPTIC VIBRATION FEEDBACK
+    // -------------------------------------------------------------------------
+    function triggerHaptic(pattern = 12) {
+      try {
+        if ('vibrate' in navigator) {
+          navigator.vibrate(pattern);
+        }
+      } catch (_) {}
+    }
+
+    function speakWord(text, lang = 'en-US') {
+      triggerHaptic(10);
+      if (!('speechSynthesis' in window)) {
+        showToast('Speech synthesis is not supported in your browser.', 'warning');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const cleanText = lang.startsWith('hi') ? text.split('/')[0].trim() : text;
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.lang = lang;
+      utterance.rate = 0.92;
+
+      const voices = window.speechSynthesis.getVoices();
+      const matchedVoice = voices.find(v => v.lang.toLowerCase().includes(lang.toLowerCase().split('-')[0]));
+      if (matchedVoice) utterance.voice = matchedVoice;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // Highlights target English word/phrase inside an example sentence safely
+    function highlightTargetWord(sentence, targetWord) {
+      const escapedSentence = escapeHtml(sentence);
+      if (!targetWord || targetWord.length < 2) return escapedSentence;
+      const escapedTarget = targetWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedTarget}\\w*)`, 'gi');
+      return escapedSentence.replace(regex, '<mark class="bg-amber-200/80 text-indigo-950 font-semibold px-1 rounded">$1</mark>');
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. DICTIONARY SEARCH, AUTOCOMPLETE & SPOTLIGHT
+    // -------------------------------------------------------------------------
+    const searchInput = document.getElementById('dict-search-input');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+    const autocompleteEl = document.getElementById('autocomplete-dropdown');
+
+    searchInput.addEventListener('input', () => {
+      const val = searchInput.value.trim();
+      if (val.length > 0) {
+        clearSearchBtn.classList.remove('hidden');
+        renderAutocomplete(val);
+      } else {
+        clearSearchBtn.classList.add('hidden');
+        autocompleteEl.classList.add('hidden');
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#dict-search-form')) {
+        autocompleteEl.classList.add('hidden');
+      }
+    });
+
+    function renderAutocomplete(query) {
+      const q = query.toLowerCase();
+      const matches = ALL_VOCABULARY.filter(item =>
+        item.word.toLowerCase().startsWith(q) ||
+        item.word.toLowerCase().includes(q) ||
+        item.hindi_word.includes(query) ||
+        item.transliteration.toLowerCase().includes(q)
+      ).slice(0, 7);
+
+      if (matches.length === 0) {
+        autocompleteEl.classList.add('hidden');
+        return;
+      }
+
+      autocompleteEl.innerHTML = matches.map(m => `
+        <button type="button" onclick="selectAutocompleteWord('${escapeJs(m.word)}')" class="w-full text-left px-4 py-2.5 hover:bg-amber-50/80 border-b border-slate-100 last:border-none flex items-center justify-between gap-3 transition">
+          <div>
+            <span class="font-bold text-indigo-950 text-sm">${escapeHtml(m.word)}</span>
+            <span class="text-[11px] text-slate-400 ml-1.5 uppercase">${escapeHtml(m.part_of_speech)}</span>
+          </div>
+          <div class="text-right">
+            <span class="hindi-text text-sm font-bold text-amber-700">${escapeHtml(m.hindi_word)}</span>
+            <span class="text-xs text-slate-400 italic ml-1">(${escapeHtml(m.transliteration)})</span>
+          </div>
+        </button>
+      `).join('');
+      autocompleteEl.classList.remove('hidden');
+    }
+
+    function selectAutocompleteWord(word) {
+      autocompleteEl.classList.add('hidden');
+      quickLookup(word);
+    }
+
+    function clearSearchInput() {
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      autocompleteEl.classList.add('hidden');
+      searchInput.focus();
+    }
+
+    function quickLookup(word) {
+      searchInput.value = word;
+      clearSearchBtn.classList.remove('hidden');
+      autocompleteEl.classList.add('hidden');
+      performLookup(word);
+    }
+
+    function handleSearchSubmit(e) {
+      e.preventDefault();
+      autocompleteEl.classList.add('hidden');
+      const query = searchInput.value.trim();
+      if (!query) return;
+      performLookup(query);
+    }
+
+    async function performLookup(query) {
+      const loadingEl = document.getElementById('dict-loading');
+      const errorEl = document.getElementById('dict-error');
+      const resultEl = document.getElementById('dict-result-container');
+
+      errorEl.classList.add('hidden');
+      const normalized = query.toLowerCase();
+
+      const localMatch = state.savedWords.find(w => w.word.toLowerCase() === normalized) || VOCAB_MAP.get(normalized);
+
+      if (localMatch) {
+        const normalizedEntry = normalizeWordEntry(localMatch);
+        state.currentLookup = normalizedEntry;
+        addToRecentSearches(normalizedEntry.word);
+        renderDictionaryResult(normalizedEntry);
+        return;
+      }
+
+      loadingEl.classList.remove('hidden');
+      resultEl.classList.add('opacity-50', 'pointer-events-none');
+
+      try {
+        const liveResult = await fetchLiveWordOrTranslation(query);
+        state.currentLookup = liveResult;
+        addToRecentSearches(liveResult.word);
+        renderDictionaryResult(liveResult);
+      } catch (err) {
+        console.error(err);
+        errorEl.classList.remove('hidden');
+        document.getElementById('dict-error-msg').textContent =
+          `Could not connect to live translation for "${query}". Try searching any of the ${ALL_VOCABULARY.length.toLocaleString()} built-in words!`;
+      } finally {
+        loadingEl.classList.add('hidden');
+        resultEl.classList.remove('opacity-50', 'pointer-events-none');
+      }
+    }
+
+    function rotateWotd() {
+      const randomIdx = Math.floor(Math.random() * ALL_VOCABULARY.length);
+      currentWotd = ALL_VOCABULARY[randomIdx];
+      renderWotdBanner();
+    }
+
+    function renderWotdBanner() {
+      document.getElementById('wotd-en').textContent = currentWotd.word;
+      document.getElementById('wotd-hi').textContent = currentWotd.hindi_word;
+      document.getElementById('wotd-translit').textContent = `(${currentWotd.transliteration})`;
+      document.getElementById('wotd-def').textContent = currentWotd.english_definition;
+      updateHeaderCounters();
+      lucide.createIcons();
+    }
+
+    function addToRecentSearches(word) {
+      state.recentSearches = [word, ...state.recentSearches.filter(w => w.toLowerCase() !== word.toLowerCase())].slice(0, 10);
+      saveState();
+      renderRecentSearches();
+    }
+
+    function clearRecentSearches() {
+      state.recentSearches = [];
+      saveState();
+      renderRecentSearches();
+    }
+
+    function renderRecentSearches() {
+      const section = document.getElementById('recent-searches-section');
+      const list = document.getElementById('recent-searches-list');
+      if (state.recentSearches.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+      section.classList.remove('hidden');
+      list.innerHTML = state.recentSearches.map(w => `
+        <button onclick="quickLookup('${escapeJs(w)}')" class="px-3.5 py-1.5 rounded-xl bg-white border border-amber-200/80 hover:border-indigo-400 text-xs font-semibold text-slate-700 shadow-2xs transition flex items-center gap-1.5">
+          <i data-lucide="history" class="w-3.5 h-3.5 text-slate-400"></i>
+          <span>${escapeHtml(w)}</span>
+        </button>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderDictionaryResult(item) {
+      const entry = normalizeWordEntry(item);
+      const container = document.getElementById('dict-result-container');
+      const isSaved = isWordSaved(entry.word);
+      const examples = entry.examples || [];
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-amber-100 pb-6">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-900 text-xs font-bold uppercase tracking-wider">${escapeHtml(entry.part_of_speech)}</span>
+                <span class="text-xs text-slate-400 font-medium">${escapeHtml(entry.category || 'Dictionary Entry')}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-100/80 text-amber-900 text-[11px] font-bold">${examples.length} Bilingual Examples</span>
+              </div>
+              
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-indigo-950 tracking-tight">${escapeHtml(entry.word)}</h2>
+                <button onclick="speakWord('${escapeJs(entry.word)}', 'en-US')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-100 text-indigo-950 text-xs font-semibold transition" title="Pronounce English">
+                  <i data-lucide="volume-2" class="w-4 h-4 text-indigo-700"></i>
+                  <span>English</span>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <span class="hindi-text text-2xl sm:text-3xl font-bold text-amber-700">${escapeHtml(entry.hindi_word)}</span>
+                <span class="text-sm sm:text-base text-slate-500 font-medium italic">(${escapeHtml(entry.transliteration)})</span>
+                <button onclick="speakWord('${escapeJs(entry.hindi_word)}', 'hi-IN')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold transition" title="Pronounce Hindi">
+                  <i data-lucide="volume-2" class="w-4 h-4 text-amber-700"></i>
+                  <span class="hindi-text">हिंदी सुनें</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="shrink-0">
+              <button onclick='toggleSaveWord(${JSON.stringify(entry).replace(/'/g, "&#39;")})' class="w-full md:w-auto px-5 py-3 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 transition shadow-sm ${
+                isSaved
+                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'
+                  : 'bg-indigo-950 text-white hover:bg-indigo-900'
+              }">
+                <i data-lucide="${isSaved ? 'bookmark-check' : 'bookmark-plus'}" class="w-4 h-4"></i>
+                <span>${isSaved ? 'Saved in Word Bank' : 'Save to My Vocabulary'}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/70 space-y-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">English Definition</span>
+              <p class="text-sm sm:text-base text-slate-800 leading-relaxed">${escapeHtml(entry.english_definition)}</p>
+            </div>
+            <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/70 border border-amber-200/70 space-y-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Hindi Meaning • हिंदी अर्थ</span>
+              <p class="hindi-text text-sm sm:text-base text-slate-800 leading-relaxed font-medium">${escapeHtml(entry.hindi_definition)}</p>
+            </div>
+          </div>
+
+          <!-- Dedicated Multiple Usage Examples Section -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-indigo-950 flex items-center gap-2">
+                <i data-lucide="quote" class="w-4 h-4 text-amber-600"></i>
+                <span>Usage Examples • उदाहरण वाक्य (${examples.length})</span>
+              </h3>
+              <span class="text-xs text-slate-400">Click speaker buttons to listen in English or Hindi</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3">
+              ${examples.map((ex, idx) => `
+                <div class="p-4 sm:p-5 rounded-2xl bg-indigo-950/[0.03] border border-indigo-950/10 hover:border-amber-300/80 transition space-y-2">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-start gap-2.5">
+                      <span class="w-6 h-6 rounded-full bg-indigo-950 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                      <p class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed">"${highlightTargetWord(ex.en, entry.word)}"</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button onclick="speakWord('${escapeJs(ex.en)}', 'en-US')" class="inline-flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-indigo-900 font-semibold transition" title="Listen English Sentence">
+                        <i data-lucide="volume-2" class="w-3.5 h-3.5 text-indigo-700"></i>
+                        <span>EN</span>
+                      </button>
+                      <button onclick="speakWord('${escapeJs(ex.hi)}', 'hi-IN')" class="inline-flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-900 font-semibold hindi-text transition" title="Listen Hindi Sentence">
+                        <i data-lucide="volume-2" class="w-3.5 h-3.5 text-amber-700"></i>
+                        <span>हिंदी</span>
+                      </button>
+                    </div>
+                  </div>
+                  <p class="hindi-text text-sm sm:text-base text-indigo-950 font-medium pl-8">"${escapeHtml(ex.hi)}"</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          ${entry.synonyms && entry.synonyms.length > 0 ? `
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Synonyms:</span>
+              ${entry.synonyms.map(syn => `
+                <button onclick="quickLookup('${escapeJs(syn)}')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-amber-100 hover:text-amber-950 text-slate-700 text-xs font-semibold transition">
+                  ${escapeHtml(syn)}
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. EXPLORE 1,020+ ESSENTIAL WORDS (WITH EXPANDABLE 3 EXAMPLES PER CARD)
+    // -------------------------------------------------------------------------
+    function getFilteredExploreWords() {
+      let list = ALL_VOCABULARY;
+
+      if (state.selectedCategory !== 'All') {
+        list = list.filter(w => w.category === state.selectedCategory);
+      }
+
+      if (state.selectedLetter !== 'All') {
+        list = list.filter(w => w.word.toUpperCase().startsWith(state.selectedLetter));
+      }
+
+      const q = state.exploreSearch.toLowerCase().trim();
+      if (q) {
+        list = list.filter(w =>
+          w.word.toLowerCase().includes(q) ||
+          w.hindi_word.includes(state.exploreSearch.trim()) ||
+          w.transliteration.toLowerCase().includes(q) ||
+          w.english_definition.toLowerCase().includes(q) ||
+          (w.examples && w.examples.some(ex => ex.en.toLowerCase().includes(q) || ex.hi.includes(state.exploreSearch.trim())))
+        );
+      }
+
+      return list;
+    }
+
+    function handleExploreFilterChange() {
+      const input = document.getElementById('explore-search-input');
+      state.exploreSearch = input.value;
+      state.explorePage = 1;
+
+      const clearBtn = document.getElementById('explore-clear-btn');
+      if (state.exploreSearch || state.selectedCategory !== 'All' || state.selectedLetter !== 'All') {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      renderExploreView();
+    }
+
+    function clearExploreFilters() {
+      state.selectedCategory = 'All';
+      state.selectedLetter = 'All';
+      state.exploreSearch = '';
+      state.explorePage = 1;
+      document.getElementById('explore-search-input').value = '';
+      document.getElementById('explore-category-select').value = 'All';
+      document.getElementById('explore-clear-btn').classList.add('hidden');
+      renderExploreView();
+    }
+
+    function selectCategory(cat) {
+      state.selectedCategory = cat;
+      state.explorePage = 1;
+      document.getElementById('explore-category-select').value = cat;
+      handleExploreFilterChange();
+    }
+
+    function selectLetter(letter) {
+      state.selectedLetter = letter;
+      state.explorePage = 1;
+      handleExploreFilterChange();
+    }
+
+    function goToExplorePage(page) {
+      state.explorePage = page;
+      renderExploreView();
+      document.getElementById('view-explore').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function toggleExploreCardExamples(wordId) {
+      if (state.expandedCardIds.has(wordId)) {
+        state.expandedCardIds.delete(wordId);
+      } else {
+        state.expandedCardIds.add(wordId);
+      }
+      renderExploreView();
+    }
+
+    function renderExploreView() {
+      const categories = ['All', ...Object.keys(RAW_VOCAB_CATEGORIES)];
+      const catCounts = { All: ALL_VOCABULARY.length };
+      ALL_VOCABULARY.forEach(w => {
+        catCounts[w.category] = (catCounts[w.category] || 0) + 1;
+      });
+
+      const selectEl = document.getElementById('explore-category-select');
+      selectEl.innerHTML = categories.map(cat => `
+        <option value="${escapeHtml(cat)}" ${state.selectedCategory === cat ? 'selected' : ''}>
+          ${cat === 'All' ? 'All Categories' : escapeHtml(cat)} (${catCounts[cat] || 0})
+        </option>
+      `).join('');
+
+      const pillsEl = document.getElementById('category-pills');
+      pillsEl.innerHTML = categories.map(cat => `
+        <button onclick="selectCategory('${escapeJs(cat)}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+          state.selectedCategory === cat
+            ? 'bg-indigo-950 text-white shadow-2xs'
+            : 'bg-amber-50 text-slate-700 hover:bg-amber-100 hover:text-indigo-950 border border-amber-200/60'
+        }">
+          ${escapeHtml(cat)} <span class="opacity-75">(${catCounts[cat] || 0})</span>
+        </button>
+      `).join('');
+
+      const letters = ['All', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
+      const alphaEl = document.getElementById('alphabet-bar');
+      alphaEl.innerHTML = letters.map(ltr => `
+        <button onclick="selectLetter('${ltr}')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+          state.selectedLetter === ltr
+            ? 'bg-amber-600 text-white shadow-2xs'
+            : 'bg-white border border-slate-200/70 hover:bg-amber-50 text-slate-600'
+        }">
+          ${ltr}
+        </button>
+      `).join('');
+
+      const filtered = getFilteredExploreWords();
+      const totalFiltered = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalFiltered / state.itemsPerPage));
+      if (state.explorePage > totalPages) state.explorePage = totalPages;
+
+      const startIdx = (state.explorePage - 1) * state.itemsPerPage;
+      const endIdx = Math.min(startIdx + state.itemsPerPage, totalFiltered);
+      const pageItems = filtered.slice(startIdx, endIdx);
+
+      document.getElementById('save-filtered-count').textContent = totalFiltered;
+      document.getElementById('explore-showing-summary').textContent = totalFiltered === 0
+        ? 'No matching words found'
+        : `Showing ${startIdx + 1}–${endIdx} of ${totalFiltered.toLocaleString()} words`;
+
+      const gridEl = document.getElementById('explore-grid');
+      if (pageItems.length === 0) {
+        gridEl.innerHTML = `
+          <div class="col-span-full bg-[#FFFDF9] rounded-3xl p-10 text-center border border-amber-200/70 space-y-3">
+            <p class="text-base font-bold text-slate-700">No words matched your current filter combination.</p>
+            <button onclick="clearExploreFilters()" class="px-4 py-2 rounded-xl bg-indigo-950 text-white text-xs font-semibold">Reset Filters</button>
+          </div>
+        `;
+      } else {
+        gridEl.innerHTML = pageItems.map(item => {
+          const saved = isWordSaved(item.word);
+          const isExpanded = state.expandedCardIds.has(item.id);
+          const visibleExamples = isExpanded ? item.examples : [item.examples[0]];
+
+          return `
+            <div class="bg-[#FFFDF9] rounded-3xl p-5 border border-amber-200/70 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3.5">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-900 text-[10px] font-bold uppercase">${escapeHtml(item.part_of_speech)}</span>
+                  <span class="text-[11px] font-medium text-slate-400 truncate max-w-[160px]">${escapeHtml(item.category)}</span>
+                </div>
+
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-serif text-lg font-bold text-indigo-950 leading-snug cursor-pointer hover:text-amber-700 transition" onclick="inspectInDictionary('${escapeJs(item.word)}')">${escapeHtml(item.word)}</h3>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button onclick="speakWord('${escapeJs(item.word)}', 'en-US')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 transition" title="English Word Audio">
+                        <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                      <button onclick="speakWord('${escapeJs(item.hindi_word)}', 'hi-IN')" class="p-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 transition" title="Hindi Word Audio">
+                        <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <p class="hindi-text text-base font-bold text-amber-700 mt-0.5">${escapeHtml(item.hindi_word)}</p>
+                  <p class="text-xs text-slate-400 italic">(${escapeHtml(item.transliteration)})</p>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(item.english_definition)}</p>
+
+                <!-- Bilingual Examples Box on Card -->
+                <div class="space-y-2 pt-1">
+                  ${visibleExamples.map((ex, i) => `
+                    <div class="p-2.5 rounded-xl bg-indigo-950/[0.03] border border-indigo-950/10 space-y-1">
+                      <div class="flex items-start justify-between gap-1.5">
+                        <p class="text-xs text-slate-800 font-medium leading-snug">
+                          <span class="text-[10px] font-bold text-indigo-700 mr-1">${i + 1}.</span>"${highlightTargetWord(ex.en, item.word)}"
+                        </p>
+                        <div class="flex items-center gap-1 shrink-0">
+                          <button onclick="speakWord('${escapeJs(ex.en)}', 'en-US')" class="p-1 rounded bg-white border border-slate-200 text-slate-600 hover:text-indigo-800" title="Listen English Example">
+                            <i data-lucide="volume-2" class="w-3 h-3"></i>
+                          </button>
+                          <button onclick="speakWord('${escapeJs(ex.hi)}', 'hi-IN')" class="p-1 rounded bg-amber-50 border border-amber-200 text-amber-800 hover:bg-amber-100" title="Listen Hindi Example">
+                            <i data-lucide="volume-2" class="w-3 h-3"></i>
+                          </button>
+                        </div>
+                      </div>
+                      <p class="hindi-text text-xs text-indigo-950 leading-snug">"${escapeHtml(ex.hi)}"</p>
+                    </div>
+                  `).join('')}
+
+                  <button type="button" onclick="toggleExploreCardExamples('${item.id}')" class="w-full py-1.5 px-2.5 rounded-xl bg-amber-50/90 hover:bg-amber-100 text-amber-950 text-[11px] font-bold flex items-center justify-center gap-1 transition">
+                    <i data-lucide="${isExpanded ? 'chevron-up' : 'chevron-down'}" class="w-3.5 h-3.5"></i>
+                    <span>${isExpanded ? 'Show fewer examples' : `Show all ${item.examples.length} examples`}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-2.5 border-t border-amber-100">
+                <button onclick="inspectInDictionary('${escapeJs(item.word)}')" class="text-xs font-semibold text-indigo-800 hover:text-indigo-950 flex items-center gap-1">
+                  <span>Full Dictionary</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+
+                <button onclick='toggleSaveWord(${JSON.stringify(item).replace(/'/g, "&#39;")})' class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 transition ${
+                  saved
+                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                    : 'bg-indigo-950 text-white hover:bg-indigo-900'
+                }">
+                  <i data-lucide="${saved ? 'check' : 'plus'}" class="w-3.5 h-3.5"></i>
+                  <span>${saved ? 'Saved' : 'Save'}</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const pagEl = document.getElementById('explore-pagination');
+      if (totalFiltered <= state.itemsPerPage) {
+        pagEl.classList.add('hidden');
+      } else {
+        pagEl.classList.remove('hidden');
+        pagEl.innerHTML = `
+          <span class="text-xs font-semibold text-slate-500">Page ${state.explorePage} of ${totalPages}</span>
+          <div class="flex items-center gap-1.5">
+            <button onclick="goToExplorePage(1)" ${state.explorePage === 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold disabled:opacity-40 hover:bg-slate-50">First</button>
+            <button onclick="goToExplorePage(${state.explorePage - 1})" ${state.explorePage === 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold disabled:opacity-40 hover:bg-slate-50">← Prev</button>
+            <button onclick="goToExplorePage(${state.explorePage + 1})" ${state.explorePage === totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-indigo-950 text-white text-xs font-semibold disabled:opacity-40 hover:bg-indigo-900">Next →</button>
+            <button onclick="goToExplorePage(${totalPages})" ${state.explorePage === totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold disabled:opacity-40 hover:bg-slate-50">Last</button>
+          </div>
+        `;
+      }
+
+      lucide.createIcons();
+    }
+
+    function saveEntireDeck() {
+      const filtered = getFilteredExploreWords();
+      if (filtered.length === 0) return;
+
+      let addedCount = 0;
+      filtered.forEach(item => {
+        if (!isWordSaved(item.word)) {
+          state.savedWords.unshift({ ...item, mastered: false, savedAt: Date.now() });
+          addedCount++;
+        }
+      });
+
+      saveState();
+      refreshAllViews();
+      if (addedCount > 0) {
+        showToast(`Added ${addedCount} words to your Personal Word Bank!`, 'success');
+      } else {
+        showToast('All filtered words are already saved in your Word Bank.', 'info');
+      }
+    }
+
+    function inspectInDictionary(word) {
+      switchTab('dictionary');
+      quickLookup(word);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. PERSONAL WORD BANK & CUSTOM WORD MODAL (3 EXAMPLES)
+    // -------------------------------------------------------------------------
+    function isWordSaved(wordText) {
+      return state.savedWords.some(w => w.word.toLowerCase() === wordText.toLowerCase());
+    }
+
+    function toggleSaveWord(wordObj) {
+      const normalized = normalizeWordEntry(wordObj);
+      const idx = state.savedWords.findIndex(w => w.word.toLowerCase() === normalized.word.toLowerCase());
+      if (idx > -1) {
+        state.savedWords.splice(idx, 1);
+        showToast(`Removed "${normalized.word}" from Word Bank`, 'info');
+      } else {
+        state.savedWords.unshift({ ...normalized, mastered: false, savedAt: Date.now() });
+        showToast(`Saved "${normalized.word}" (${normalized.hindi_word})!`, 'success');
+      }
+      saveState();
+      refreshAllViews();
+    }
+
+    function toggleMasteredStatus(wordText) {
+      const item = state.savedWords.find(w => w.word.toLowerCase() === wordText.toLowerCase());
+      if (item) {
+        item.mastered = !item.mastered;
+        saveState();
+        renderWordBank();
+        showToast(item.mastered ? `Marked "${item.word}" as Mastered!` : `Moved "${item.word}" back to Learning`, 'success');
+      }
+    }
+
+    function toggleBankCardExamples(wordKey) {
+      if (state.expandedBankIds.has(wordKey)) {
+        state.expandedBankIds.delete(wordKey);
+      } else {
+        state.expandedBankIds.add(wordKey);
+      }
+      renderWordBank();
+    }
+
+    function openCustomWordModal() {
+      document.getElementById('custom-word-modal').classList.remove('hidden');
+      document.getElementById('cw-word').focus();
+    }
+
+    function closeCustomWordModal() {
+      document.getElementById('custom-word-modal').classList.add('hidden');
+      document.getElementById('custom-word-form').reset();
+    }
+
+    function handleCustomWordSubmit(e) {
+      e.preventDefault();
+      const word = document.getElementById('cw-word').value.trim();
+      const pos = document.getElementById('cw-pos').value;
+      const hindi = document.getElementById('cw-hindi').value.trim();
+      const translit = document.getElementById('cw-translit').value.trim();
+      const defEn = document.getElementById('cw-def-en').value.trim();
+      const defHi = document.getElementById('cw-def-hi').value.trim() || `${hindi} — ${defEn}`;
+
+      const examples = [];
+      const ex1En = document.getElementById('cw-ex1-en').value.trim();
+      const ex1Hi = document.getElementById('cw-ex1-hi').value.trim();
+      if (ex1En) examples.push({ en: ex1En, hi: ex1Hi || `मैंने "${hindi}" का उपयोग किया।` });
+
+      const ex2En = document.getElementById('cw-ex2-en').value.trim();
+      const ex2Hi = document.getElementById('cw-ex2-hi').value.trim();
+      if (ex2En) examples.push({ en: ex2En, hi: ex2Hi || `"${hindi}" का दूसरा उदाहरण।` });
+
+      const ex3En = document.getElementById('cw-ex3-en').value.trim();
+      const ex3Hi = document.getElementById('cw-ex3-hi').value.trim();
+      if (ex3En) examples.push({ en: ex3En, hi: ex3Hi || `"${hindi}" का तीसरा उदाहरण।` });
+
+      const newEntry = {
+        id: 'custom-' + Date.now(),
+        category: 'Custom Words',
+        word: word.charAt(0).toUpperCase() + word.slice(1),
+        hindi_word: hindi,
+        transliteration: translit,
+        part_of_speech: pos,
+        english_definition: defEn,
+        hindi_definition: defHi,
+        examples,
+        example_en: examples[0].en,
+        example_hi: examples[0].hi,
+        synonyms: [],
+        mastered: false,
+        savedAt: Date.now()
+      };
+
+      const existingIdx = state.savedWords.findIndex(w => w.word.toLowerCase() === newEntry.word.toLowerCase());
+      if (existingIdx > -1) {
+        state.savedWords[existingIdx] = newEntry;
+      } else {
+        state.savedWords.unshift(newEntry);
+      }
+
+      saveState();
+      closeCustomWordModal();
+      refreshAllViews();
+      showToast(`Added custom word "${newEntry.word}" with ${examples.length} example(s)!`, 'success');
+    }
+
+    function setBankFilter(filter) {
+      state.bankFilter = filter;
+      document.querySelectorAll('.bank-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-indigo-950', 'shadow-2xs');
+        btn.classList.add('text-slate-600');
+      });
+      const activeBtn = document.getElementById(`filter-${filter}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-white', 'text-indigo-950', 'shadow-2xs');
+        activeBtn.classList.remove('text-slate-600');
+      }
+      renderWordBank();
+    }
+
+    function renderWordBank() {
+      const total = state.savedWords.length;
+      const masteredCount = state.savedWords.filter(w => w.mastered).length;
+      const learningCount = total - masteredCount;
+
+      document.getElementById('count-all').textContent = total;
+      document.getElementById('count-learning').textContent = learningCount;
+      document.getElementById('count-mastered').textContent = masteredCount;
+
+      const query = (document.getElementById('wordbank-search')?.value || '').toLowerCase().trim();
+
+      let list = state.savedWords.map(normalizeWordEntry);
+      if (state.bankFilter === 'learning') list = list.filter(w => !w.mastered);
+      if (state.bankFilter === 'mastered') list = list.filter(w => w.mastered);
+
+      if (query) {
+        list = list.filter(w =>
+          w.word.toLowerCase().includes(query) ||
+          w.hindi_word.includes(query) ||
+          w.transliteration.toLowerCase().includes(query) ||
+          w.english_definition.toLowerCase().includes(query) ||
+          (w.examples && w.examples.some(ex => ex.en.toLowerCase().includes(query) || ex.hi.includes(query)))
+        );
+      }
+
+      const gridEl = document.getElementById('wordbank-grid');
+      const emptyEl = document.getElementById('wordbank-empty');
+
+      if (list.length === 0) {
+        gridEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      gridEl.innerHTML = list.map(item => {
+        const key = item.word.toLowerCase();
+        const isExpanded = state.expandedBankIds.has(key);
+        const visibleExamples = isExpanded ? item.examples : [item.examples[0]];
+
+        return `
+          <div class="bg-[#FFFDF9] rounded-3xl p-5 border ${item.mastered ? 'border-emerald-200 bg-emerald-50/20' : 'border-amber-200/70'} shadow-2xs flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold uppercase">${escapeHtml(item.part_of_speech)}</span>
+                  ${item.mastered
+                    ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold flex items-center gap-1"><i data-lucide="check-circle" class="w-3 h-3"></i> Mastered</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold">Learning</span>'
+                  }
+                </div>
+                <button onclick='toggleSaveWord(${JSON.stringify(item).replace(/'/g, "&#39;")})' class="text-slate-400 hover:text-red-600 p-1 rounded-lg transition" title="Remove from Word Bank">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-serif text-xl font-bold text-indigo-950">${escapeHtml(item.word)}</h3>
+                  <p class="hindi-text text-lg font-bold text-amber-700">${escapeHtml(item.hindi_word)} <span class="font-sans text-xs font-normal text-slate-500 italic">(${escapeHtml(item.transliteration)})</span></p>
+                </div>
+                <div class="flex gap-1">
+                  <button onclick="speakWord('${escapeJs(item.word)}', 'en-US')" class="p-2 rounded-xl bg-slate-100 hover:bg-indigo-100 text-slate-700" title="Listen English">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                  <button onclick="speakWord('${escapeJs(item.hindi_word)}', 'hi-IN')" class="p-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800" title="Listen Hindi">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <p class="text-sm text-slate-600">${escapeHtml(item.english_definition)}</p>
+
+              <!-- Expandable Examples in Word Bank -->
+              <div class="space-y-2">
+                ${visibleExamples.map((ex, i) => `
+                  <div class="p-2.5 rounded-xl bg-indigo-950/[0.03] border border-indigo-950/10 space-y-1">
+                    <div class="flex items-start justify-between gap-2">
+                      <p class="text-xs text-slate-800 font-medium leading-snug">
+                        <span class="text-[10px] font-bold text-indigo-700 mr-1">${i + 1}.</span>"${highlightTargetWord(ex.en, item.word)}"
+                      </p>
+                      <div class="flex gap-1 shrink-0">
+                        <button onclick="speakWord('${escapeJs(ex.en)}', 'en-US')" class="p-1 rounded bg-white border border-slate-200 text-slate-600 hover:text-indigo-800" title="Listen English Example">
+                          <i data-lucide="volume-2" class="w-3 h-3"></i>
+                        </button>
+                        <button onclick="speakWord('${escapeJs(ex.hi)}', 'hi-IN')" class="p-1 rounded bg-amber-50 border border-amber-200 text-amber-800 hover:bg-amber-100" title="Listen Hindi Example">
+                          <i data-lucide="volume-2" class="w-3 h-3"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <p class="hindi-text text-xs text-indigo-950 leading-snug">"${escapeHtml(ex.hi)}"</p>
+                  </div>
+                `).join('')}
+
+                ${item.examples.length > 1 ? `
+                  <button type="button" onclick="toggleBankCardExamples('${escapeJs(key)}')" class="w-full py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 text-[11px] font-bold flex items-center justify-center gap-1 transition">
+                    <i data-lucide="${isExpanded ? 'chevron-up' : 'chevron-down'}" class="w-3.5 h-3.5"></i>
+                    <span>${isExpanded ? 'Collapse examples' : `Show all ${item.examples.length} usage examples`}</span>
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-amber-100">
+              <button onclick="inspectInDictionary('${escapeJs(item.word)}')" class="text-xs font-semibold text-indigo-800 hover:underline">
+                View Full Entry
+              </button>
+              <button onclick="toggleMasteredStatus('${escapeJs(item.word)}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
+                item.mastered
+                  ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  : 'bg-emerald-600 text-white hover:bg-emerald-700'
+              }">
+                ${item.mastered ? 'Mark as Learning' : 'Mark Mastered ✓'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. PRACTICE (3D FLASHCARDS WITH ALL 3 EXAMPLES + CONTEXT BLANK QUIZ)
+    // -------------------------------------------------------------------------
+    function populatePracticeDeckDropdown() {
+      const selectEl = document.getElementById('practice-source');
+      const categories = Object.keys(RAW_VOCAB_CATEGORIES);
+      selectEl.innerHTML = `
+        <option value="all">All ${ALL_VOCABULARY.length.toLocaleString()} Essential Words</option>
+        <option value="saved">My Saved Word Bank (${state.savedWords.length})</option>
+        <option value="learning">Still Learning Only</option>
+        <optgroup label="Practice by Thematic Category">
+          ${categories.map(cat => `<option value="cat:${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('')}
+        </optgroup>
+      `;
+    }
+
+    function setPracticeMode(mode) {
+      state.practiceMode = mode;
+      const fcBtn = document.getElementById('mode-btn-flashcards');
+      const qzBtn = document.getElementById('mode-btn-quiz');
+      const fcArena = document.getElementById('flashcard-arena');
+      const qzArena = document.getElementById('quiz-arena');
+      const dirWrap = document.getElementById('quiz-direction-wrapper');
+
+      if (mode === 'flashcards') {
+        fcBtn.classList.add('bg-white', 'text-indigo-950', 'shadow-2xs');
+        fcBtn.classList.remove('text-slate-600');
+        qzBtn.classList.remove('bg-white', 'text-indigo-950', 'shadow-2xs');
+        qzBtn.classList.add('text-slate-600');
+        fcArena.classList.remove('hidden');
+        qzArena.classList.add('hidden');
+        dirWrap.classList.add('hidden');
+      } else {
+        qzBtn.classList.add('bg-white', 'text-indigo-950', 'shadow-2xs');
+        qzBtn.classList.remove('text-slate-600');
+        fcBtn.classList.remove('bg-white', 'text-indigo-950', 'shadow-2xs');
+        fcBtn.classList.add('text-slate-600');
+        qzArena.classList.remove('hidden');
+        fcArena.classList.add('hidden');
+        dirWrap.classList.remove('hidden');
+      }
+      initPracticeSession();
+    }
+
+    function getSelectedPracticePool() {
+      const source = document.getElementById('practice-source').value;
+      let pool = [];
+
+      if (source === 'saved') {
+        pool = state.savedWords.map(normalizeWordEntry);
+      } else if (source === 'learning') {
+        pool = state.savedWords.filter(w => !w.mastered).map(normalizeWordEntry);
+      } else if (source.startsWith('cat:')) {
+        const catName = source.slice(4);
+        pool = ALL_VOCABULARY.filter(w => w.category === catName);
+      } else {
+        pool = [...ALL_VOCABULARY];
+      }
+
+      if (pool.length === 0) {
+        showToast('Selected deck is empty — practicing with All Essential Words!', 'info');
+        pool = [...ALL_VOCABULARY];
+      }
+
+      return pool.sort(() => Math.random() - 0.5);
+    }
+
+    function initPracticeSession() {
+      state.practiceDeck = getSelectedPracticePool();
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      state.fcActiveExampleIdx = 0;
+
+      if (state.practiceMode === 'flashcards') {
+        renderFlashcard();
+      } else {
+        generateQuizQuestion();
+      }
+    }
+
+    function renderFlashcard() {
+      const card = normalizeWordEntry(state.practiceDeck[state.fcIndex]);
+      if (!card) return;
+
+      const inner = document.getElementById('flashcard-inner');
+      inner.classList.remove('rotate-y-180');
+      state.fcFlipped = false;
+      state.fcActiveExampleIdx = 0;
+
+      document.getElementById('fc-current').textContent = state.fcIndex + 1;
+      document.getElementById('fc-total').textContent = state.practiceDeck.length.toLocaleString();
+
+      document.getElementById('fc-pos').textContent = card.part_of_speech;
+      document.getElementById('fc-cat').textContent = card.category;
+      document.getElementById('fc-word-en').textContent = card.word;
+      document.getElementById('fc-def-en').textContent = card.english_definition;
+
+      document.getElementById('fc-word-hi').textContent = card.hindi_word;
+      document.getElementById('fc-translit').textContent = `(${card.transliteration})`;
+
+      renderFlashcardExamples(card);
+    }
+
+    function renderFlashcardExamples(card) {
+      const examples = card.examples || [];
+      document.getElementById('fc-ex-badge').textContent = `${(state.fcActiveExampleIdx % examples.length) + 1}/${examples.length}`;
+
+      const listEl = document.getElementById('fc-examples-list');
+      listEl.innerHTML = examples.map((ex, idx) => {
+        const isHighlighted = idx === (state.fcActiveExampleIdx % examples.length);
+        return `
+          <div onclick="event.stopPropagation()" class="p-2.5 rounded-xl transition ${isHighlighted ? 'bg-white/15 border border-amber-300/60' : 'bg-white/5 border border-white/10 opacity-85'}">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-xs text-white font-medium leading-snug">
+                <span class="text-amber-300 font-bold mr-1">${idx + 1}.</span>"${escapeHtml(ex.en)}"
+              </p>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="event.stopPropagation(); speakWord('${escapeJs(ex.en)}', 'en-US')" class="p-1 rounded bg-white/10 hover:bg-white/25 text-white" title="Listen English">
+                  <i data-lucide="volume-2" class="w-3 h-3"></i>
+                </button>
+                <button type="button" onclick="event.stopPropagation(); speakWord('${escapeJs(ex.hi)}', 'hi-IN')" class="p-1 rounded bg-white/10 hover:bg-white/25 text-amber-300" title="Listen Hindi">
+                  <i data-lucide="volume-2" class="w-3 h-3"></i>
+                </button>
+              </div>
+            </div>
+            <p class="hindi-text text-xs text-amber-200 mt-0.5 leading-snug">"${escapeHtml(ex.hi)}"</p>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function cycleFlashcardExample() {
+      const card = normalizeWordEntry(state.practiceDeck[state.fcIndex]);
+      if (!card || !card.examples) return;
+      state.fcActiveExampleIdx = (state.fcActiveExampleIdx + 1) % card.examples.length;
+      renderFlashcardExamples(card);
+    }
+
+    function flipFlashcard() {
+      triggerHaptic(15);
+      const inner = document.getElementById('flashcard-inner');
+      state.fcFlipped = !state.fcFlipped;
+      if (state.fcFlipped) inner.classList.add('rotate-y-180');
+      else inner.classList.remove('rotate-y-180');
+    }
+
+    function speakCurrentFlashcard(lang) {
+      const card = state.practiceDeck[state.fcIndex];
+      if (!card) return;
+      if (lang === 'en') speakWord(card.word, 'en-US');
+      else speakWord(card.hindi_word, 'hi-IN');
+    }
+
+    function prevFlashcard() {
+      triggerHaptic(12);
+      state.fcIndex = (state.fcIndex - 1 + state.practiceDeck.length) % state.practiceDeck.length;
+      renderFlashcard();
+    }
+
+    function nextFlashcard() {
+      triggerHaptic(12);
+      state.fcIndex = (state.fcIndex + 1) % state.practiceDeck.length;
+      renderFlashcard();
+    }
+
+    // Mobile Touch Swipe Gestures for 3D Flashcards
+    function setupFlashcardTouchGestures() {
+      const zone = document.getElementById('flashcard-touch-zone');
+      if (!zone) return;
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      zone.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      zone.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length === 1) {
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+            e.preventDefault();
+            if (dx < 0) nextFlashcard();
+            else prevFlashcard();
+          }
+        }
+      }, { passive: false });
+    }
+
+    function speakCurrentFlashcard(lang) {
+      const card = state.practiceDeck[state.fcIndex];
+      if (!card) return;
+      if (lang === 'en') speakWord(card.word, 'en-US');
+      else speakWord(card.hindi_word, 'hi-IN');
+    }
+
+    function prevFlashcard() {
+      state.fcIndex = (state.fcIndex - 1 + state.practiceDeck.length) % state.practiceDeck.length;
+      renderFlashcard();
+    }
+
+    function nextFlashcard() {
+      state.fcIndex = (state.fcIndex + 1) % state.practiceDeck.length;
+      renderFlashcard();
+    }
+
+    function rateFlashcard(mastered) {
+      const card = normalizeWordEntry(state.practiceDeck[state.fcIndex]);
+      if (card) {
+        const existing = state.savedWords.find(w => w.word.toLowerCase() === card.word.toLowerCase());
+        if (existing) {
+          existing.mastered = mastered;
+        } else {
+          state.savedWords.unshift({ ...card, mastered, savedAt: Date.now() });
+        }
+        if (mastered) state.streak += 1;
+        saveState();
+      }
+      nextFlashcard();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (state.activeTab !== 'practice' || state.practiceMode !== 'flashcards') return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipFlashcard();
+      } else if (e.code === 'ArrowRight') {
+        nextFlashcard();
+      } else if (e.code === 'ArrowLeft') {
+        prevFlashcard();
+      }
+    });
+
+    // Quiz Mode (Supports English -> Hindi, Hindi -> English, AND Fill-in-the-Blank Context Sentence!)
+    function generateQuizQuestion() {
+      state.quizAnswered = false;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+
+      const direction = document.getElementById('quiz-direction')?.value || 'en-to-hi';
+      const target = normalizeWordEntry(state.practiceDeck[state.fcIndex % state.practiceDeck.length]);
+      state.quizCurrent = target;
+
+      const distractors = ALL_VOCABULARY
+        .filter(w => w.word.toLowerCase() !== target.word.toLowerCase())
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+
+      const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+      document.getElementById('quiz-progress-text').textContent = `Question ${state.quizTotalAnswered + 1}`;
+
+      const promptLabel = document.getElementById('quiz-prompt-label');
+      const questionWordEl = document.getElementById('quiz-question-word');
+      const hintEl = document.getElementById('quiz-question-hint');
+      const optionsEl = document.getElementById('quiz-options');
+
+      if (direction === 'en-to-hi') {
+        promptLabel.textContent = 'Select the correct Hindi meaning for:';
+        questionWordEl.textContent = target.word;
+        questionWordEl.className = 'font-serif text-3xl sm:text-4xl font-bold text-indigo-950';
+        hintEl.textContent = `(${target.part_of_speech}) — "${target.english_definition}"`;
+
+        optionsEl.innerHTML = options.map(opt => `
+          <button onclick="submitQuizAnswer('${escapeJs(opt.word)}', this)" class="quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-600 hover:bg-amber-50/50 transition flex items-center justify-between gap-3">
+            <div>
+              <span class="hindi-text text-lg font-bold text-slate-800 block">${escapeHtml(opt.hindi_word)}</span>
+              <span class="text-xs text-slate-500 italic">${escapeHtml(opt.transliteration)}</span>
+            </div>
+            <span class="opt-icon text-slate-300">
+              <i data-lucide="circle" class="w-5 h-5"></i>
+            </span>
+          </button>
+        `).join('');
+      } else if (direction === 'hi-to-en') {
+        promptLabel.textContent = 'Select the matching English word for:';
+        questionWordEl.textContent = target.hindi_word;
+        questionWordEl.className = 'hindi-text text-3xl sm:text-4xl font-bold text-indigo-950';
+        hintEl.textContent = `Pronunciation: (${target.transliteration})`;
+
+        optionsEl.innerHTML = options.map(opt => `
+          <button onclick="submitQuizAnswer('${escapeJs(opt.word)}', this)" class="quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-600 hover:bg-amber-50/50 transition flex items-center justify-between gap-3">
+            <div>
+              <span class="font-serif text-lg font-bold text-indigo-950 block">${escapeHtml(opt.word)}</span>
+              <span class="text-xs text-slate-500 line-clamp-1">${escapeHtml(opt.english_definition)}</span>
+            </div>
+            <span class="opt-icon text-slate-300">
+              <i data-lucide="circle" class="w-5 h-5"></i>
+            </span>
+          </button>
+        `).join('');
+      } else {
+        // Fill-in-the-Blank Context Sentence Quiz using one of the 3 examples
+        const randomEx = target.examples[Math.floor(Math.random() * target.examples.length)];
+        const escapedTarget = target.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const blankedEn = randomEx.en.replace(new RegExp(`\\b${escapedTarget}\\w*\\b`, 'gi'), '________');
+        const finalBlanked = blankedEn === randomEx.en
+          ? randomEx.en.replace(new RegExp(escapedTarget, 'gi'), '________')
+          : blankedEn;
+
+        promptLabel.textContent = 'Complete the English sentence with the right word:';
+        questionWordEl.textContent = `"${finalBlanked}"`;
+        questionWordEl.className = 'font-sans text-lg sm:text-xl font-bold text-indigo-950 leading-relaxed';
+        hintEl.textContent = `Hindi Hint: "${randomEx.hi}"`;
+        state.quizCurrentBlankSentence = randomEx.en;
+
+        optionsEl.innerHTML = options.map(opt => `
+          <button onclick="submitQuizAnswer('${escapeJs(opt.word)}', this)" class="quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-600 hover:bg-amber-50/50 transition flex items-center justify-between gap-3">
+            <div>
+              <span class="font-serif text-lg font-bold text-indigo-950 block">${escapeHtml(opt.word)}</span>
+              <span class="hindi-text text-xs text-amber-800 font-semibold">${escapeHtml(opt.hindi_word)} (${escapeHtml(opt.transliteration)})</span>
+            </div>
+            <span class="opt-icon text-slate-300">
+              <i data-lucide="circle" class="w-5 h-5"></i>
+            </span>
+          </button>
+        `).join('');
+      }
+
+      lucide.createIcons();
+    }
+
+    function speakQuizWord() {
+      if (!state.quizCurrent) return;
+      const direction = document.getElementById('quiz-direction')?.value || 'en-to-hi';
+      if (direction === 'en-to-hi') {
+        speakWord(state.quizCurrent.word, 'en-US');
+      } else if (direction === 'hi-to-en') {
+        speakWord(state.quizCurrent.hindi_word, 'hi-IN');
+      } else {
+        speakWord(state.quizCurrentBlankSentence || state.quizCurrent.word, 'en-US');
+      }
+    }
+
+    function submitQuizAnswer(selectedWord, btnEl) {
+      if (state.quizAnswered) return;
+      state.quizAnswered = true;
+      state.quizTotalAnswered += 1;
+
+      const isCorrect = selectedWord.toLowerCase() === state.quizCurrent.word.toLowerCase();
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const feedbackText = document.getElementById('quiz-feedback-text');
+
+      document.querySelectorAll('.quiz-opt-btn').forEach(b => {
+        b.disabled = true;
+        b.classList.remove('hover:border-indigo-600', 'hover:bg-amber-50/50');
+      });
+
+      if (isCorrect) {
+        triggerHaptic([18, 40, 25]);
+        state.quizScore += 10;
+        state.quizCorrectCount += 1;
+        state.quizStreak += 1;
+        state.streak += 1;
+        btnEl.classList.remove('border-slate-200');
+        btnEl.classList.add('border-emerald-500', 'bg-emerald-50');
+        btnEl.querySelector('.opt-icon').innerHTML = `<i data-lucide="check-circle-2" class="w-6 h-6 text-emerald-600"></i>`;
+
+        feedbackEl.className = 'p-4 rounded-2xl text-sm font-medium flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-50 text-emerald-900 border border-emerald-200';
+        feedbackText.textContent = `Correct! "${state.quizCurrent.word}" = ${state.quizCurrent.hindi_word} (${state.quizCurrent.transliteration}).`;
+      } else {
+        triggerHaptic(50);
+        state.quizStreak = 0;
+        btnEl.classList.remove('border-slate-200');
+        btnEl.classList.add('border-red-400', 'bg-red-50');
+        btnEl.querySelector('.opt-icon').innerHTML = `<i data-lucide="x-circle" class="w-6 h-6 text-red-600"></i>`;
+
+        feedbackEl.className = 'p-4 rounded-2xl text-sm font-medium flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-red-50 text-red-900 border border-red-200';
+        feedbackText.textContent = `Answer: "${state.quizCurrent.word}" translates to ${state.quizCurrent.hindi_word}.`;
+      }
+
+      const accuracy = Math.round((state.quizCorrectCount / state.quizTotalAnswered) * 100);
+      document.getElementById('quiz-score').textContent = state.quizScore;
+      document.getElementById('quiz-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('quiz-streak').textContent = state.quizStreak;
+      saveState();
+      lucide.createIcons();
+    }
+
+    function nextQuizQuestion() {
+      state.fcIndex += 1;
+      generateQuizQuestion();
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. NAVIGATION, COUNTERS & UTILITIES
+    // -------------------------------------------------------------------------
+    function switchTab(tabName) {
+      triggerHaptic(10);
+      state.activeTab = tabName;
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isTarget = btn.dataset.tab === tabName;
+        if (isTarget) {
+          btn.classList.add('border-amber-600', 'text-indigo-950', 'font-semibold');
+          btn.classList.remove('border-transparent', 'text-slate-500', 'font-medium');
+        } else {
+          btn.classList.remove('border-amber-600', 'text-indigo-950', 'font-semibold');
+          btn.classList.add('border-transparent', 'text-slate-500', 'font-medium');
+        }
+      });
+
+      // Sync Fixed Bottom Mobile App Navigation Bar
+      document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+        const isTarget = btn.dataset.mobileTab === tabName;
+        const pill = btn.querySelector('.mobile-tab-pill');
+        if (isTarget) {
+          btn.classList.add('text-indigo-950', 'font-bold');
+          btn.classList.remove('text-slate-500', 'font-medium');
+          if (pill) pill.classList.add('bg-amber-100', 'text-amber-800');
+        } else {
+          btn.classList.remove('text-indigo-950', 'font-bold');
+          btn.classList.add('text-slate-500', 'font-medium');
+          if (pill) pill.classList.remove('bg-amber-100', 'text-amber-800');
+        }
+      });
+
+      document.querySelectorAll('.tab-view').forEach(view => view.classList.add('hidden'));
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+
+      if (tabName === 'explore') renderExploreView();
+      if (tabName === 'wordbank') renderWordBank();
+      if (tabName === 'practice') {
+        populatePracticeDeckDropdown();
+        initPracticeSession();
+      }
+    }
+
+    function updateHeaderCounters() {
+      const totalFormatted = ALL_VOCABULARY.length.toLocaleString();
+      const totalExamplesFormatted = (ALL_VOCABULARY.length * 3).toLocaleString();
+
+      document.getElementById('header-total-vocab-pill').textContent = `${totalFormatted} Words • ${totalExamplesFormatted} Examples`;
+      document.getElementById('nav-total-words').textContent = totalFormatted;
+      document.getElementById('search-db-count').textContent = totalFormatted;
+      document.getElementById('explore-total-badge').textContent = `${totalFormatted} Words • 3 Examples Each`;
+      document.getElementById('footer-word-count').textContent = totalFormatted;
+      document.getElementById('footer-example-count').textContent = totalExamplesFormatted;
+
+      document.getElementById('header-saved-count').textContent = state.savedWords.length;
+      document.getElementById('tab-badge-saved').textContent = state.savedWords.length;
+      const mobileBadge = document.getElementById('mobile-badge-saved');
+      if (mobileBadge) mobileBadge.textContent = state.savedWords.length;
+      document.getElementById('header-streak').textContent = state.streak;
+
+      const wotdBtn = document.getElementById('wotd-save-btn');
+      if (wotdBtn) {
+        const saved = isWordSaved(currentWotd.word);
+        wotdBtn.innerHTML = saved
+          ? `<i data-lucide="bookmark-check" class="w-4 h-4"></i><span>Saved</span>`
+          : `<i data-lucide="bookmark-plus" class="w-4 h-4"></i><span>Save Word</span>`;
+        wotdBtn.className = saved
+          ? 'flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold shadow-md transition'
+          : 'flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-semibold shadow-md transition';
+      }
+    }
+
+    function refreshAllViews() {
+      updateHeaderCounters();
+      renderDictionaryResult(state.currentLookup);
+      if (state.activeTab === 'explore') renderExploreView();
+      if (state.activeTab === 'wordbank') renderWordBank();
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success' ? 'bg-indigo-950 text-white border-emerald-400'
+        : type === 'warning' ? 'bg-amber-900 text-white border-amber-400'
+        : 'bg-slate-900 text-white border-slate-700';
+
+      toast.className = `${bgClass} border-l-4 px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escapeJs(str) {
+      if (!str) return '';
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '\\"');
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. INITIALIZATION
+    // -------------------------------------------------------------------------
+    // 10. ANDROID PWA MANIFEST, SERVICE WORKER & INSTALL HANDLERS
+    // -------------------------------------------------------------------------
+    let deferredInstallPrompt = null;
+
+    function initAndroidPwaSupport() {
+      // 1. Generate high-resolution custom SVG App Icon (512x512 & 192x192)
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <defs>
+          <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1E1B4B"/>
+            <stop offset="60%" stop-color="#312E81"/>
+            <stop offset="100%" stop-color="#D97706"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+        <rect x="28" y="28" width="456" height="456" rx="92" fill="none" stroke="#FCD34D" stroke-opacity="0.35" stroke-width="8"/>
+        <text x="256" y="295" font-family="sans-serif" font-size="220" font-weight="bold" fill="#FFFFFF" text-anchor="middle">अ</text>
+        <text x="256" y="405" font-family="sans-serif" font-size="54" font-weight="bold" fill="#FDE68A" text-anchor="middle" letter-spacing="4">SHABDKOSH</text>
+      </svg>`;
+
+      const iconBlob = new Blob([svgIcon], { type: 'image/svg+xml' });
+      const iconUrl = URL.createObjectURL(iconBlob);
+
+      const iconLink = document.getElementById('pwa-icon-link');
+      const appleIconLink = document.getElementById('pwa-apple-icon');
+      if (iconLink) iconLink.href = iconUrl;
+      if (appleIconLink) appleIconLink.href = iconUrl;
+
+      // 2. Dynamically build & attach Web App Manifest (manifest.json via Blob URL)
+      const startUrl = window.location.href.startsWith('http') ? window.location.href : './';
+      const manifestData = {
+        name: 'ShabdKosh - English to Hindi',
+        short_name: 'ShabdKosh',
+        description: '1,020+ Essential English to Hindi Vocabulary Builder, Dictionary & Flashcards with 3,000+ Bilingual Examples.',
+        start_url: startUrl,
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#FAF7F2',
+        theme_color: '#1E1B4B',
+        categories: ['education', 'books', 'reference'],
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+      const manifestUrl = URL.createObjectURL(manifestBlob);
+      const manifestLink = document.getElementById('pwa-manifest-link');
+      if (manifestLink) manifestLink.href = manifestUrl;
+
+      // 3. Register Offline Service Worker (with graceful fallback for sandboxed/file origins)
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+        const swCode = `
+          const CACHE_NAME = 'shabdkosh-android-v1';
+          self.addEventListener('install', (event) => {
+            self.skipWaiting();
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.addAll([self.registration.scope]).catch(() => {}))
+            );
+          });
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', (event) => {
+            if (event.request.method !== 'GET') return;
+            event.respondWith(
+              caches.match(event.request).then((cached) => {
+                const networkFetch = fetch(event.request).then((response) => {
+                  if (response && response.status === 200 && response.type === 'basic') {
+                    const copy = response.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+                  }
+                  return response;
+                }).catch(() => cached);
+                return cached || networkFetch;
+              })
+            );
+          });
+        `;
+        try {
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        } catch (_) {}
+      }
+
+      // 4. Listen for Android Chrome's native beforeinstallprompt event
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const nativeBanner = document.getElementById('native-install-banner');
+        if (nativeBanner) nativeBanner.classList.remove('hidden');
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        closeInstallModal();
+        showToast('ShabdKosh installed on your Android device!', 'success');
+      });
+
+      // 5. Live Online / Offline Status Indicator
+      function updateNetworkBadge() {
+        const badge = document.getElementById('network-status-badge');
+        if (!badge) return;
+        if (navigator.onLine) {
+          badge.className = 'inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70';
+          badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Offline Ready</span>`;
+        } else {
+          badge.className = 'inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300';
+          badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span><span>Offline Mode (1,020+ Words Active)</span>`;
+        }
+      }
+      window.addEventListener('online', updateNetworkBadge);
+      window.addEventListener('offline', updateNetworkBadge);
+      updateNetworkBadge();
+    }
+
+    function handleInstallButtonClick() {
+      triggerHaptic(15);
+      if (deferredInstallPrompt) {
+        triggerNativeInstall();
+      } else {
+        openInstallModal();
+      }
+    }
+
+    async function triggerNativeInstall() {
+      if (!deferredInstallPrompt) {
+        openInstallModal();
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') {
+        showToast('Installing ShabdKosh onto your Android Home Screen...', 'success');
+      }
+      deferredInstallPrompt = null;
+      closeInstallModal();
+    }
+
+    function openInstallModal() {
+      const modal = document.getElementById('install-android-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        lucide.createIcons();
+      }
+    }
+
+    function closeInstallModal() {
+      const modal = document.getElementById('install-android-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function downloadStandaloneOfflineApp() {
+      triggerHaptic(15);
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ShabdKosh-Android-Offline-App.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded ShabdKosh-Android-Offline-App.html!', 'success');
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. INITIALIZATION
+    // -------------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      initAndroidPwaSupport();
+      loadState();
+      updateHeaderCounters();
+      renderWotdBanner();
+      renderDictionaryResult(state.currentLookup);
+      renderRecentSearches();
+      setupFlashcardTouchGestures();
+      lucide.createIcons();
+    });
+  </script>
+
+</body></html>
